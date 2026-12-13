@@ -35,49 +35,49 @@ export function AuthForm() {
   }
 
   return (
-    <main className="grid min-h-screen lg:grid-cols-[1fr_1fr]">
-      <section className="hidden bg-ink px-16 py-12 text-white lg:flex lg:flex-col lg:justify-between">
+    <main className="grid min-h-screen bg-canvas lg:grid-cols-[1fr_1fr]">
+      <section className="hidden border-r border-line bg-ink px-16 py-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="flex items-center gap-3 text-xl font-semibold">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand">
+          <span className="grid h-10 w-10 place-items-center rounded-xl border border-brand/40 bg-brand/10 text-brand">
             <BrainCircuit size={22} />
           </span>
-          MCQ Quiz
+          Prelims <span className="text-brand">Quiz</span>
         </div>
         <div className="max-w-lg">
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-indigo-300">
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-brand">
             Learn smarter
           </p>
           <h1 className="text-5xl font-bold leading-tight">Turn every question into progress.</h1>
-          <p className="mt-6 text-lg leading-8 text-slate-300">
+          <p className="mt-6 text-lg leading-8 text-muted">
             Upload a quiz, race the clock, and review every answer with focused explanations.
           </p>
         </div>
-        <p className="text-sm text-slate-400">Secure authentication powered by Supabase</p>
+        <p className="text-sm text-muted">Secure authentication powered by Supabase</p>
       </section>
 
-      <section className="flex items-center justify-center px-6 py-12">
+      <section className="flex items-center justify-center bg-canvas px-6 py-12">
         <div className="w-full max-w-md">
           <div className="mb-8 text-center lg:text-left">
-            <h2 className="text-3xl font-bold text-ink">
+            <h2 className="text-3xl font-bold text-zinc-100">
               {mode === 'login' ? 'Welcome back' : 'Create your account'}
             </h2>
-            <p className="mt-2 text-slate-500">
+            <p className="mt-2 text-muted">
               {mode === 'login' ? 'Sign in to continue to your quizzes.' : 'Start building your quiz library.'}
             </p>
           </div>
           <form onSubmit={submit} className="space-y-5">
-            <label className="block text-sm font-semibold text-slate-700">
+            <label className="block text-sm font-semibold text-zinc-300">
               Email address
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10"
+                className="mt-2 w-full rounded-xl border border-interactive bg-surface px-4 py-3 text-zinc-100 outline-none transition placeholder:text-zinc-500 focus:border-brand focus:ring-4 focus:ring-brand/10"
                 placeholder="you@example.com"
               />
             </label>
-            <label className="block text-sm font-semibold text-slate-700">
+            <label className="block text-sm font-semibold text-zinc-300">
               Password
               <span className="relative mt-2 block">
                 <input
@@ -86,13 +86,13 @@ export function AuthForm() {
                   minLength={6}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-12 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10"
+                  className="w-full rounded-xl border border-interactive bg-surface px-4 py-3 pr-12 text-zinc-100 outline-none transition placeholder:text-zinc-500 focus:border-brand focus:ring-4 focus:ring-brand/10"
                   placeholder="At least 6 characters"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((value) => !value)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
@@ -108,13 +108,13 @@ export function AuthForm() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center rounded-xl bg-brand px-4 py-3 font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+              className="flex w-full items-center justify-center rounded-xl bg-brand px-4 py-3 font-semibold text-zinc-950 transition hover:bg-[#F0B64C] disabled:opacity-60"
             >
               {loading && <LoaderCircle className="mr-2 animate-spin" size={18} />}
               {mode === 'login' ? 'Sign in' : 'Create account'}
             </button>
           </form>
-          <p className="mt-6 text-center text-sm text-slate-500">
+          <p className="mt-6 text-center text-sm text-muted">
             {mode === 'login' ? 'New here?' : 'Already have an account?'}{' '}
             <button
               type="button"

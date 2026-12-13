@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Clock3, Send } from 'lucide-react'
+import { ArrowUp, ChevronLeft, ChevronRight, Clock3, Send } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import type { QuizAttempt, QuizData } from '../types'
 
@@ -26,6 +26,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
   const [page, setPage] = useState(0)
   const [answers, setAnswers] = useState<Record<string, number>>({})
   const [showSubmit, setShowSubmit] = useState(false)
+  const [showScrollTop, setShowScrollTop] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const submittedRef = useRef(false)
   const answersRef = useRef<Record<string, number>>({})
@@ -99,6 +100,14 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
     return () => window.clearInterval(interval)
   }, [])
 
+  useEffect(() => {
+    function updateScrollButton() {
+      setShowScrollTop(window.scrollY > 500)
+    }
+    window.addEventListener('scroll', updateScrollButton, { passive: true })
+    return () => window.removeEventListener('scroll', updateScrollButton)
+  }, [])
+
   function chooseAnswer(questionIndex: number, optionIndex: number) {
     setAnswers((current) => {
       const next = { ...current, [String(questionIndex)]: optionIndex }
@@ -125,19 +134,25 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
 
   return (
     <main className="min-h-screen bg-canvas">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-line bg-ink/95 backdrop-blur">
+        <div className="h-[3px] w-full bg-line">
+          <div
+            className="h-full bg-brand transition-[width] duration-300"
+            style={{ width: `${quiz.questions.length ? ((answeredCount / quiz.questions.length) * 100) : 0}%` }}
+          />
+        </div>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 lg:px-8">
           <div>
-            <button type="button" onClick={onExit} className="text-xs font-bold text-slate-400 hover:text-brand">Exit quiz</button>
-            <h1 className="mt-1 text-lg font-bold text-ink">{quiz.title}</h1>
+            <button type="button" onClick={onExit} className="text-xs font-bold text-muted hover:text-brand">Exit quiz</button>
+            <h1 className="mt-1 text-lg font-bold text-zinc-100">{quiz.title}</h1>
           </div>
           <div className="flex items-center gap-3">
-            <div className="hidden rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-600 sm:block">
+            <div className="hidden rounded-lg border border-line bg-surface px-3 py-2 text-sm font-semibold text-zinc-300 sm:block">
               Answered: {answeredCount} / {quiz.questions.length}
             </div>
             <div
               className={`flex items-center gap-2 rounded-lg px-4 py-2 font-bold ${
-                remaining <= 30 ? 'timer-danger bg-red-100 text-red-700' : 'bg-indigo-50 text-brand'
+                remaining <= 30 ? 'timer-danger border border-red-500/30 bg-red-500/10 text-red-300' : 'border border-brand/20 bg-brand/10 text-brand'
               }`}
             >
               <Clock3 size={18} />
@@ -147,9 +162,9 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-5 py-6 lg:px-8">
+      <div className="mx-auto max-w-[820px] px-5 py-6 lg:px-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-bold text-slate-500">Page {page + 1} of {pageCount}</p>
+          <p className="text-sm font-bold text-muted">Page {page + 1} of {pageCount}</p>
           <div className="flex flex-wrap gap-2">
             {Array.from({ length: pageCount }, (_, index) => (
               <button
@@ -157,12 +172,12 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
                 type="button"
                 onClick={() => setPage(index)}
                 className={`relative grid h-9 w-9 place-items-center rounded-lg text-sm font-bold ${
-                  index === page ? 'bg-brand text-white' : 'border border-slate-200 bg-white text-slate-600'
+                  index === page ? 'bg-brand text-zinc-950' : 'border border-line bg-surface text-zinc-300 hover:border-interactive'
                 }`}
               >
                 {index + 1}
                 {pageAnswered(index) > 0 && (
-                  <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
+                  <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-ink bg-emerald-500" />
                 )}
               </button>
             ))}
@@ -173,18 +188,18 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
           {visibleQuestions.map((question, visibleIndex) => {
             const questionIndex = start + visibleIndex
             return (
-              <section key={String(questionIndex)} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-                <h2 className="whitespace-pre-wrap text-base font-bold leading-7 text-ink md:text-lg">
+              <section key={String(questionIndex)} className="rounded-xl border border-line bg-ink p-5 shadow-card md:p-6">
+                <h2 className="whitespace-pre-wrap text-base font-semibold leading-[1.6] text-zinc-100 md:text-[17px]">
                   <span className="mr-2 text-brand">Q{questionIndex + 1}.</span>{question.question}
                 </h2>
-                <div className="mt-4 grid gap-2 md:grid-cols-2">
+                <div className="mt-4 grid gap-2">
                   {question.options.map((option, optionIndex) => (
                     <label
                       key={optionIndex}
                       className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition ${
                         answers[String(questionIndex)] === optionIndex
-                          ? 'border-brand bg-indigo-50'
-                          : 'border-slate-200 hover:border-indigo-300'
+                          ? 'border-brand bg-brand/10'
+                          : 'border-line bg-surface hover:border-interactive'
                       }`}
                     >
                       <input
@@ -192,9 +207,9 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
                         name={`question-${questionIndex}`}
                         checked={answers[String(questionIndex)] === optionIndex}
                         onChange={() => chooseAnswer(questionIndex, optionIndex)}
-                        className="h-4 w-4 accent-[#635bff]"
+                        className="h-4 w-4 accent-[#E5A93C]"
                       />
-                      <span className="whitespace-pre-wrap text-sm font-medium text-slate-700">{option}</span>
+                      <span className="whitespace-pre-wrap text-sm font-medium text-zinc-300">{option}</span>
                     </label>
                   ))}
                 </div>
@@ -208,7 +223,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
             type="button"
             disabled={page === 0}
             onClick={() => setPage((value) => value - 1)}
-            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 font-bold text-slate-700 disabled:opacity-40"
+            className="flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-3 font-bold text-zinc-300 disabled:opacity-40"
           >
             <ChevronLeft size={18} /> Previous
           </button>
@@ -216,7 +231,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
             <button
               type="button"
               onClick={() => setPage((value) => value + 1)}
-              className="flex items-center gap-2 rounded-xl bg-brand px-5 py-3 font-bold text-white"
+              className="flex items-center gap-2 rounded-xl bg-brand px-5 py-3 font-bold text-zinc-950"
             >
               Next <ChevronRight size={18} />
             </button>
@@ -234,12 +249,12 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
       </div>
 
       {showSubmit && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 px-5">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-            <h2 className="text-xl font-bold text-ink">Submit unfinished quiz?</h2>
-            <p className="mt-2 text-slate-600">{unanswered} question{unanswered === 1 ? '' : 's'} remain unanswered.</p>
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 px-5">
+          <div className="w-full max-w-md rounded-xl border border-line bg-ink p-6 shadow-2xl">
+            <h2 className="text-xl font-bold text-zinc-100">Submit unfinished quiz?</h2>
+            <p className="mt-2 text-muted">{unanswered} question{unanswered === 1 ? '' : 's'} remain unanswered.</p>
             <div className="mt-6 flex justify-end gap-3">
-              <button type="button" onClick={() => setShowSubmit(false)} className="rounded-xl border border-slate-200 px-4 py-2 font-bold">
+              <button type="button" onClick={() => setShowSubmit(false)} className="rounded-xl border border-line px-4 py-2 font-bold text-zinc-300">
                 Keep answering
               </button>
               <button type="button" onClick={() => void submitAttempt(false)} className="rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white">
@@ -248,6 +263,17 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
             </div>
           </div>
         </div>
+      )}
+
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-6 right-6 z-40 grid h-12 w-12 place-items-center rounded-full border border-brand bg-ink text-brand shadow-card transition hover:bg-brand hover:text-zinc-950"
+          aria-label="Scroll to top"
+        >
+          <ArrowUp size={20} />
+        </button>
       )}
     </main>
   )

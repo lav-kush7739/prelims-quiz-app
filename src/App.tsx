@@ -48,7 +48,7 @@ export default function App() {
   }, [sessionUser])
 
   if (authLoading) {
-    return <main className="grid min-h-screen place-items-center bg-canvas text-slate-500">Loading...</main>
+    return <main className="grid min-h-screen place-items-center bg-canvas text-muted">Loading...</main>
   }
 
   if (!supabase && !isLocalAuthBypass) return <AuthForm />
@@ -90,29 +90,29 @@ export default function App() {
 
   return (
     <main className="min-h-screen bg-canvas">
-      <nav className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <nav className="sticky top-0 z-30 border-b border-line bg-ink/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 lg:px-8">
-          <button type="button" onClick={() => setScreen({ name: 'setup' })} className="flex items-center gap-2 font-bold text-ink">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white"><BrainCircuit size={19} /></span>
-            <span className="hidden sm:inline">MCQ Quiz</span>
+          <button type="button" onClick={() => setScreen({ name: 'setup' })} className="flex items-center gap-2 font-bold text-zinc-100">
+            <span className="grid h-9 w-9 place-items-center rounded-xl border border-brand/40 bg-brand/10 text-brand"><BrainCircuit size={19} /></span>
+            <span className="hidden sm:inline">Prelims<span className="text-brand">Quiz</span></span>
           </button>
           <div className="flex items-center gap-1 sm:gap-2">
             <button
               type="button"
               onClick={() => setScreen({ name: 'setup' })}
-              className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold ${screen.name === 'setup' ? 'bg-indigo-50 text-brand' : 'text-slate-500'}`}
+              className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold ${screen.name === 'setup' ? 'bg-brand/10 text-brand' : 'text-muted hover:text-zinc-100'}`}
             >
               <Plus size={17} /> <span className="hidden md:inline">New quiz</span>
             </button>
             <button
               type="button"
               onClick={() => setScreen({ name: 'past' })}
-              className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold ${screen.name === 'past' ? 'bg-indigo-50 text-brand' : 'text-slate-500'}`}
+              className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold ${screen.name === 'past' ? 'bg-brand/10 text-brand' : 'text-muted hover:text-zinc-100'}`}
             >
               <History size={17} /> <span className="hidden md:inline">Past quizzes</span>
             </button>
             {!isLocalAuthBypass && (
-              <button type="button" onClick={() => void logout()} className="ml-1 flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-600">
+              <button type="button" onClick={() => void logout()} className="ml-1 flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-bold text-muted hover:border-interactive hover:text-zinc-100">
                 <LogOut size={17} /> <span className="hidden lg:inline">{sessionUser.email}</span>
               </button>
             )}
