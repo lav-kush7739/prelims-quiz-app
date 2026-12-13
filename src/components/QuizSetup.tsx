@@ -1,0 +1,188 @@
+import { useRef, useState, type ChangeEvent } from 'react'
+import { BookOpen, Clock3, FileJson, Library, LoaderCircle, UploadCloud } from 'lucide-react'
+import { supabase } from '../lib/supabase'
+import type { QuizData, SavedQuiz } from '../types'
+import { sampleQuiz, validateQuizJson } from '../utils/jsonValidator'
+
+interface Props {
+  quizzes: SavedQuiz[]
+  userId: string
+  onRefresh: () => void
+  onStart: (quiz: QuizData, quizId: string | null, timer: number) => void
+}
+
+export function formatSeconds(seconds: number) {
+  if (!Number.isInteger(seconds) || seconds < 0) return ''
+  const hours = Math.floor(seconds / 3600)
+  const minutes = Math.floor((seconds % 3600) / 60)
+  const secs = seconds % 60
+  return hours
+    ? `${hours}h ${String(minutes).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`
+    : `${minutes}m ${String(secs).padStart(2, '0')}s`
+}
+
+export function QuizSetup({ quizzes, userId, onRefresh, onStart }: Props) {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [selected, setSelected] = useState<{ quiz: QuizData; id: string | null } | null>(null)
+  const [timer, setTimer] = useState(600)
+  const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
+
+  async function handleFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    if (!file) return
+    setError('')
+    try {
+      const parsed = JSON.parse(await file.text())
+      const quiz = validateQuizJson(parsed)
+      setSelected({ quiz, id: null })
+      if (!supabase) {
+        setError('Quiz loaded locally. Supabase is not configured, so it cannot be saved yet.')
+        return
+      }
+      setSaving(true)
+      const { data, error: insertError } = await supabase
+        .from('quizzes')
+        .insert({
+          user_id: userId,
+          title: quiz.title,
+          description: quiz.description ?? null,
+          question_count: quiz.questions.length,
+          quiz_data: quiz,
+        })
+        .select()
+        .single()
+      setSaving(false)
+      if (insertError) throw insertError
+      setSelected({ quiz, id: data.id })
+      onRefresh()
+    } catch (caught) {
+      setSaving(false)
+      setError(caught instanceof Error ? caught.message : 'The file could not be read.')
+    } finally {
+      event.target.value = ''
+    }
+  }
+
+  async function loadSample() {
+    setError('')
+    if (!supabase) {
+      setSelected({ quiz: sampleQuiz, id: null })
+      setError('Sample loaded locally. Supabase is not configured, so it cannot be saved yet.')
+      return
+    }
+    setSaving(true)
+    const { data, error: insertError } = await supabase
+      .from('quizzes')
+      .insert({
+        user_id: userId,
+        title: sampleQuiz.title,
+        description: sampleQuiz.description ?? null,
+        question_count: sampleQuiz.questions.length,
+        quiz_data: sampleQuiz,
+      })
+      .select()
+      .single()
+    setSaving(false)
+    if (insertError) {
+      setError(insertError.message)
+      setSelected({ quiz: sampleQuiz, id: null })
+      return
+    }
+    setSelected({ quiz: sampleQuiz, id: data.id })
+    onRefresh()
+  }
+
+  const timerValid = Number.isInteger(timer) && timer >= 10
+
+  return (
+    <div className="mx-auto max-w-6xl px-5 py-8 lg:px-8">
+      <div className="mb-8">
+        <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand">Create</p>
+        <h1 className="mt-2 text-3xl font-bold text-ink">New quiz</h1>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <h2 className="flex items-center gap-2 text-lg font-bold">
+            <FileJson size={20} className="text-brand" /> Upload quiz JSON
+          </h2>
+          <button
+            type="button"
+            onClick={() => inputRef.current?.click()}
+            className="mt-5 flex min-h-52 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 px-6 text-center transition hover:border-brand hover:bg-indigo-50/40"
+          >
+            {saving ? <LoaderCircle className="animate-spin text-brand" size={38} /> : <UploadCloud className="text-brand" size={38} />}
+            <span className="mt-4 font-bold text-ink">{saving ? 'Saving quiz...' : 'Drop or choose a JSON file'}</span>
+            <span className="mt-2 text-sm text-slate-500">Supports the structured MCQ format</span>
+          </button>
+          <input ref={inputRef} type="file" accept=".json,application/json" onChange={handleFile} className="hidden" />
+          <button type="button" onClick={loadSample} className="mt-4 text-sm font-bold text-brand">
+            Load sample quiz
+          </button>
+          {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+          {selected && (
+            <div className="mt-5 flex items-center gap-3 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3">
+              <BookOpen size={20} className="text-emerald-600" />
+              <div>
+                <p className="font-bold text-emerald-900">{selected.quiz.title}</p>
+                <p className="text-sm text-emerald-700">{selected.quiz.questions.length} questions selected</p>
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <h2 className="flex items-center gap-2 text-lg font-bold">
+            <Clock3 size={20} className="text-brand" /> Quiz setup
+          </h2>
+          <label className="mt-5 block text-sm font-bold text-slate-700">
+            Quiz Timer (in seconds)
+            <input
+              type="number"
+              min={10}
+              step={1}
+              value={timer}
+              onChange={(event) => setTimer(Number(event.target.value))}
+              className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-brand focus:ring-4 focus:ring-brand/10"
+            />
+          </label>
+          <p className={`mt-2 text-sm ${timerValid ? 'text-slate-500' : 'text-red-600'}`}>
+            {timerValid ? `= ${formatSeconds(timer)}` : 'Enter a positive whole number of at least 10 seconds.'}
+          </p>
+          <button
+            type="button"
+            disabled={!selected || !timerValid}
+            onClick={() => selected && onStart(selected.quiz, selected.id, timer)}
+            className="mt-8 w-full rounded-xl bg-brand px-5 py-3 font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Start quiz
+          </button>
+
+          <div className="mt-8 border-t border-slate-100 pt-6">
+            <h3 className="flex items-center gap-2 font-bold">
+              <Library size={18} className="text-brand" /> Saved library
+            </h3>
+            <div className="mt-3 max-h-56 space-y-2 overflow-auto">
+              {quizzes.length === 0 ? (
+                <p className="text-sm text-slate-500">No saved quizzes yet.</p>
+              ) : quizzes.map((quiz) => (
+                <button
+                  key={quiz.id}
+                  type="button"
+                  onClick={() => setSelected({ quiz: quiz.quiz_data, id: quiz.id })}
+                  className={`w-full rounded-xl border px-3 py-3 text-left transition ${
+                    selected?.id === quiz.id ? 'border-brand bg-indigo-50' : 'border-slate-200 hover:border-indigo-300'
+                  }`}
+                >
+                  <span className="block font-bold text-ink">{quiz.title}</span>
+                  <span className="text-xs text-slate-500">{quiz.question_count} questions</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  )
+}
