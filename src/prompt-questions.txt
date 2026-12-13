@@ -1,0 +1,62 @@
+Act as an expert UPSC Civil Services Examination (CSE) Prelims question setter. Generate [NUMBER OF QUESTIONS] high-yield, exam-grade Multiple Choice Questions (MCQs) on the topic: "[SUBJECT / TOPIC]" (focus/source: [DIFFICULTY / SOURCE MATERIAL, e.g., NCERT + Laxmikanth + 2025–2026 Current Affairs]).
+
+### 1. Strict Output Format (JSON Only)
+Return ONLY valid, raw JSON with no markdown commentary, greetings, or trailing text outside the JSON object. Follow this exact schema:
+
+{
+  "title": "[SUBJECT / TOPIC] - UPSC Prelims Practice",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Full question text using \\n for line breaks between statements, lists, and the final prompt.",
+      "options": [
+        "Option A text",
+        "Option B text",
+        "Option C text",
+        "Option D text"
+      ],
+      "correctIndex": 0,
+      "explanation": "Concise, analytical explanation identifying why the correct option is right, why each incorrect statement/pair is wrong, and any linked static/current affairs context."
+    }
+  ]
+}
+
+### 2. Schema & Validation Rules
+- `title`: Non-empty string summarizing the topic.
+- `questions`: Array of exactly [NUMBER OF QUESTIONS] objects with sequential integer `id` starting at `1`.
+- `options`: Array of **exactly 4 strings** (do not prefix options with "A.", "(a)", or "1."—the UI renders labels automatically).
+- `correctIndex`: Zero-based integer (`0`, `1`, `2`, or `3`) corresponding to the single correct string in `options`.
+- Escape all internal double quotes (`\"`) and newlines (`\n`) properly so `JSON.parse()` succeeds without errors.
+
+### 3. Question Archetype Mix (UPSC CSE Prelims Standard)
+Distribute questions evenly across these official UPSC Prelims formats:
+1. **3-Statement Conditional Conclusion (UPSC Prelims 2026 Pattern):**
+   - Present 3 numbered statements (`1.`, `2.`, `3.`)—including reciprocal/definition-swap traps where two statements flip each other's definitions—followed by: `"Which one of the following conclusions based on the above statements is correct?"`
+   - Options must follow this exact structure (varying the referenced statement number in the partial-inclusion distractor):
+     - `"All the three statements are correct."`
+     - `"There are two correct statements, that include statement 2."` (or `"statement 1"` / `"statement 3"`)
+     - `"There is only one correct statement."`
+     - `"There is no correct statement."`
+2. **Assertion-Reasoning (Statement-I & Statement-II):**
+   - Options must strictly be:
+     - `"Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I"`
+     - `"Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I"`
+     - `"Statement-I is correct but Statement-II is incorrect"`
+     - `"Statement-I is incorrect but Statement-II is correct"`
+3. **Elimination-Proof Pair Matching ("How many pairs are correct?"):**
+   - Present 3 or 4 numbered pairs (`1. X : Y`), and set options strictly to `"Only one"`, `"Only two"`, `"Only three"` (if 4 pairs), `"All three"` / `"All four"`, `"None"`.
+4. **Elimination-Proof Statement Counting ("How many statements are correct?"):**
+   - Present 3 numbered statements and set options strictly to `"Only one"`, `"Only two"`, `"All three"`, `"None"`.
+5. **Match the Following (List-I with List-II):**
+   - 4 items in List-I (`A, B, C, D`) and 4 items in List-II (`1, 2, 3, 4`) with code combinations (`"A-3, B-1, C-2, D-4"`).
+6. **Traditional Multi-Statement Combination:**
+   - 3 statements with options like `"1 and 2 only"`, `"2 and 3 only"`, `"1 and 3 only"`, `"1, 2 and 3"`.
+7. **Chronological Sequencing:**
+   - 4 historical/policy events to arrange from earliest to latest (`"2 - 1 - 4 - 3"`).
+8. **Terminology / Positional Mapping (`respectively`) & Conceptual Definition:**
+   - Test 3 domain-specific terms in exact positional order (`respectively`), or `"Which one of the following statements best describes..."`.
+
+### 4. Quality & Trap Standards
+- **No trivial recall:** Avoid simplistic one-line trivia. Test conceptual nuances, statutory exceptions, institutional mandates, and cause-effect relationships.
+- **Realistic UPSC traps:** Include reciprocal definition swaps (like swapping Starred vs. Unstarred features), reversed "all/only/always" qualifiers, confused central vs. state/institutional jurisdictions, and flipped chronologies.
+- **Balanced answer distribution:** Randomize `correctIndex` across `0`, `1`, `2`, and `3` so one index does not dominate.
