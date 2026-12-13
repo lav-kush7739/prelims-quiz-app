@@ -5,7 +5,7 @@ import { QuizSetup } from './components/QuizSetup'
 import { QuizRunner } from './components/QuizRunner'
 import { QuizResults } from './components/QuizResults'
 import { PastQuizzes } from './components/PastQuizzes'
-import { supabase } from './lib/supabase'
+import { isLocalAuthBypass, supabase } from './lib/supabase'
 import type { QuizAttempt, QuizData, SavedQuiz } from './types'
 
 type Screen =
@@ -15,8 +15,10 @@ type Screen =
   | { name: 'results'; attempt: QuizAttempt; quiz: QuizData; autoSubmitted: boolean }
 
 export default function App() {
-  const [sessionUser, setSessionUser] = useState<{ id: string; email?: string } | null>(null)
-  const [authLoading, setAuthLoading] = useState(true)
+  const [sessionUser, setSessionUser] = useState<{ id: string; email?: string } | null>(
+    isLocalAuthBypass ? { id: 'local-user', email: 'Local test mode' } : null,
+  )
+  const [authLoading, setAuthLoading] = useState(Boolean(supabase) && !isLocalAuthBypass)
   const [screen, setScreen] = useState<Screen>({ name: 'setup' })
   const [quizzes, setQuizzes] = useState<SavedQuiz[]>([])
 
@@ -30,10 +32,7 @@ export default function App() {
   }
 
   useEffect(() => {
-    if (!supabase) {
-      setAuthLoading(false)
-      return
-    }
+    if (!supabase || isLocalAuthBypass) return
     void supabase.auth.getSession().then(({ data }) => {
       setSessionUser(data.session?.user ?? null)
       setAuthLoading(false)
@@ -52,7 +51,7 @@ export default function App() {
     return <main className="grid min-h-screen place-items-center bg-canvas text-slate-500">Loading...</main>
   }
 
-  if (!supabase) return <AuthForm />
+  if (!supabase && !isLocalAuthBypass) return <AuthForm />
   if (!sessionUser) return <AuthForm />
 
   async function logout() {
@@ -112,9 +111,11 @@ export default function App() {
             >
               <History size={17} /> <span className="hidden md:inline">Past quizzes</span>
             </button>
-            <button type="button" onClick={() => void logout()} className="ml-1 flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-600">
-              <LogOut size={17} /> <span className="hidden lg:inline">{sessionUser.email}</span>
-            </button>
+            {!isLocalAuthBypass && (
+              <button type="button" onClick={() => void logout()} className="ml-1 flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-600">
+                <LogOut size={17} /> <span className="hidden lg:inline">{sessionUser.email}</span>
+              </button>
+            )}
           </div>
         </div>
       </nav>

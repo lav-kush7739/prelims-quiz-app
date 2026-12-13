@@ -20,7 +20,6 @@ export function formatDuration(seconds: number) {
 
 export function QuizResults({ attempt, quiz, autoSubmitted, onBack }: Props) {
   const [filter, setFilter] = useState<Filter>('all')
-  const [toast, setToast] = useState('')
 
   const rows = useMemo(
     () => quiz.questions.map((question, index) => {
@@ -41,11 +40,8 @@ export function QuizResults({ attempt, quiz, autoSubmitted, onBack }: Props) {
   async function explain(question: typeof rows[number]['question']) {
     try {
       await openGemini(question)
-      setToast('Prompt copied to clipboard! Paste in Gemini if not auto-filled.')
-      window.setTimeout(() => setToast(''), 4000)
-    } catch {
-      setToast('Could not copy the prompt. Please allow clipboard access.')
-      window.setTimeout(() => setToast(''), 4000)
+    } catch (error) {
+      console.error('Could not copy the prompt to the clipboard.', error)
     }
   }
 
@@ -146,7 +142,7 @@ export function QuizResults({ attempt, quiz, autoSubmitted, onBack }: Props) {
                   onClick={() => void explain(question)}
                   className="mt-4 flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white"
                 >
-                  Explain More &amp; Current Affairs on Google Gemini <ExternalLink size={15} />
+                  Explain More &amp; Current Affairs in Google AI Mode <ExternalLink size={15} />
                 </button>
               </div>
             </article>
@@ -154,11 +150,6 @@ export function QuizResults({ attempt, quiz, autoSubmitted, onBack }: Props) {
         </div>
       </div>
 
-      {toast && (
-        <div className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white shadow-xl">
-          {toast}
-        </div>
-      )}
     </main>
   )
 }
