@@ -5,6 +5,7 @@ import { QuizSetup } from './components/QuizSetup'
 import { QuizRunner } from './components/QuizRunner'
 import { QuizResults } from './components/QuizResults'
 import { PastQuizzes } from './components/PastQuizzes'
+import { ConfirmationModal } from './components/ConfirmationModal'
 import { isLocalAuthBypass, supabase } from './lib/supabase'
 import type { QuizAttempt, QuizData, SavedQuiz } from './types'
 
@@ -21,6 +22,7 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(Boolean(supabase) && !isLocalAuthBypass)
   const [screen, setScreen] = useState<Screen>({ name: 'setup' })
   const [quizzes, setQuizzes] = useState<SavedQuiz[]>([])
+  const [showLogoutConfirmation, setShowLogoutConfirmation] = useState(false)
 
   async function loadQuizzes() {
     if (!supabase) return
@@ -55,6 +57,7 @@ export default function App() {
   if (!sessionUser) return <AuthForm />
 
   async function logout() {
+    setShowLogoutConfirmation(false)
     await supabase?.auth.signOut()
   }
 
@@ -112,7 +115,7 @@ export default function App() {
               <History size={17} /> <span className="hidden md:inline">Past quizzes</span>
             </button>
             {!isLocalAuthBypass && (
-              <button type="button" onClick={() => void logout()} className="ml-1 flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-bold text-muted hover:border-interactive hover:text-zinc-100">
+              <button type="button" onClick={() => setShowLogoutConfirmation(true)} className="ml-1 flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-bold text-muted hover:border-interactive hover:text-zinc-100">
                 <LogOut size={17} /> <span className="hidden lg:inline">{sessionUser.email}</span>
               </button>
             )}
@@ -132,6 +135,16 @@ export default function App() {
           }}
         />
       )}
+
+      <ConfirmationModal
+        open={showLogoutConfirmation}
+        title="Log out?"
+        message="Are you sure you want to log out of your account?"
+        cancelLabel="No"
+        confirmLabel="Yes, log out"
+        onCancel={() => setShowLogoutConfirmation(false)}
+        onConfirm={() => void logout()}
+      />
     </main>
   )
 }
