@@ -174,7 +174,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
             const questionIndex = start + visibleIndex
             return (
               <section key={String(questionIndex)} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-                <h2 className="text-base font-bold leading-7 text-ink md:text-lg">
+                <h2 className="whitespace-pre-wrap text-base font-bold leading-7 text-ink md:text-lg">
                   <span className="mr-2 text-brand">Q{questionIndex + 1}.</span>{question.question}
                 </h2>
                 <div className="mt-4 grid gap-2 md:grid-cols-2">
@@ -194,7 +194,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
                         onChange={() => chooseAnswer(questionIndex, optionIndex)}
                         className="h-4 w-4 accent-[#635bff]"
                       />
-                      <span className="text-sm font-medium text-slate-700">{option}</span>
+                      <span className="whitespace-pre-wrap text-sm font-medium text-slate-700">{option}</span>
                     </label>
                   ))}
                 </div>

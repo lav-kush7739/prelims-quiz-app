@@ -103,7 +103,7 @@ export function QuizResults({ attempt, quiz, autoSubmitted, onBack }: Props) {
           {filtered.map(({ question, index, selected, status }) => (
             <article key={index} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-base font-bold leading-7 text-ink md:text-lg">
+                <h2 className="whitespace-pre-wrap text-base font-bold leading-7 text-ink md:text-lg">
                   <span className="mr-2 text-brand">Q{index + 1}.</span>{question.question}
                 </h2>
                 {status === 'correct' && <Check className="shrink-0 text-emerald-600" />}
@@ -125,7 +125,7 @@ export function QuizResults({ attempt, quiz, autoSubmitted, onBack }: Props) {
                             : 'border-slate-200 text-slate-600'
                       }`}
                     >
-                      <span>{option}</span>
+                      <span className="whitespace-pre-wrap">{option}</span>
                       <span className="flex gap-2">
                         {isSelected && <span className="rounded-md bg-white/70 px-2 py-0.5 text-xs font-bold">Your answer</span>}
                         {isCorrect && <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-xs font-bold text-white">Correct</span>}
