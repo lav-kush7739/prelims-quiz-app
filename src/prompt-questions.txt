@@ -8,6 +8,7 @@ Return ONLY valid, raw JSON with no markdown commentary, greetings, or trailing 
   "questions": [
     {
       "id": 1,
+      "tag": "Sub-Topic or Micro-Theme Name",
       "question": "Full question text using \\n for line breaks between statements, lists, and the final prompt.",
       "options": [
         "Option A text",
@@ -22,8 +23,9 @@ Return ONLY valid, raw JSON with no markdown commentary, greetings, or trailing 
 }
 
 ### 2. Schema & Validation Rules
-- `title`: Non-empty string summarizing the topic.
+- `title`: Non-empty string summarizing the broad subject or test title.
 - `questions`: Array of exactly [NUMBER OF QUESTIONS] objects with sequential integer `id` starting at `1`.
+- `tag`: Concise, standardized string naming the exact sub-topic, statutory provision, or micro-theme being tested so questions can be grouped cleanly by theme (e.g., `"Monetary Policy - CRR, SLR & MPC"`, `"Parliamentary Procedures - Question Hour"`, `"Constitutional Amendments - Article 368"`). Reuse identical `tag` strings across questions testing the same sub-topic.
 - `options`: Array of **exactly 4 strings** (do not prefix options with "A.", "(a)", or "1."—the UI renders labels automatically).
 - `correctIndex`: Zero-based integer (`0`, `1`, `2`, or `3`) corresponding to the single correct string in `options`.
 - Escape all internal double quotes (`\"`) and newlines (`\n`) properly so `JSON.parse()` succeeds without errors.

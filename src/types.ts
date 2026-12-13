@@ -1,5 +1,6 @@
 export interface QuizQuestion {
   id?: number | string
+  tag?: string
   question: string
   options: string[]
   correctIndex: number
@@ -30,8 +31,10 @@ export interface QuizAttempt {
   time_taken_seconds: number
   timer_limit_seconds: number
   user_answers: Record<string, number>
+  quiz_data?: QuizData
+  quiz_data_is_snapshot?: boolean
   auto_submitted: boolean
   completed_at: string
   quiz_title?: string
-  quiz_data?: QuizData
+  save_error?: string
 }

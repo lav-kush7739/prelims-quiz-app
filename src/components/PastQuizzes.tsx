@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CalendarDays, History, Play, Trash2 } from 'lucide-react'
+import { ConfirmationModal } from './ConfirmationModal'
 import { supabase } from '../lib/supabase'
 import type { QuizAttempt, SavedQuiz } from '../types'
 
@@ -13,6 +14,8 @@ interface Props {
 export function PastQuizzes({ quizzes, onRefresh, onRetake, onReview }: Props) {
   const [attempts, setAttempts] = useState<QuizAttempt[]>([])
   const [loading, setLoading] = useState(true)
+  const [quizToDelete, setQuizToDelete] = useState<SavedQuiz | null>(null)
+  const [deleteError, setDeleteError] = useState('')
 
   async function loadAttempts() {
     if (!supabase) {
@@ -34,7 +37,8 @@ export function PastQuizzes({ quizzes, onRefresh, onRetake, onReview }: Props) {
           return {
             ...attempt,
             quiz_title: quiz?.title ?? 'Deleted quiz',
-            quiz_data: quiz?.quiz_data,
+            quiz_data: attempt.quiz_data ?? quiz?.quiz_data,
+            quiz_data_is_snapshot: Boolean(attempt.quiz_data),
           }
         }),
       )
@@ -46,11 +50,21 @@ export function PastQuizzes({ quizzes, onRefresh, onRetake, onReview }: Props) {
     void loadAttempts()
   }, [quizzes])
 
-  async function deleteQuiz(id: string) {
-    if (!window.confirm('Delete this quiz and all of its attempt history?')) return
-    if (!supabase) return
-    const { error } = await supabase.from('quizzes').delete().eq('id', id)
-    if (!error) onRefresh()
+  async function deleteQuiz() {
+    if (!quizToDelete) return
+    const quizId = quizToDelete.id
+    setQuizToDelete(null)
+    setDeleteError('')
+    if (!supabase) {
+      setDeleteError('Supabase is unavailable. The quiz was not deleted.')
+      return
+    }
+    const { error } = await supabase.from('quizzes').delete().eq('id', quizId)
+    if (error) {
+      setDeleteError(error.message)
+      return
+    }
+    onRefresh()
   }
 
   function displayDate(value: string) {
@@ -63,6 +77,11 @@ export function PastQuizzes({ quizzes, onRefresh, onRetake, onReview }: Props) {
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand">Library</p>
         <h1 className="mt-2 text-3xl font-bold text-zinc-100">Past quizzes</h1>
       </div>
+      {deleteError && (
+        <p role="alert" className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-100">
+          Could not delete quiz: {deleteError}
+        </p>
+      )}
 
       <section>
         <h2 className="mb-4 flex items-center gap-2 text-lg font-bold"><CalendarDays size={20} className="text-brand" /> Saved quizzes</h2>
@@ -78,7 +97,7 @@ export function PastQuizzes({ quizzes, onRefresh, onRetake, onReview }: Props) {
                   <button type="button" onClick={() => onRetake(quiz)} className="flex items-center gap-2 rounded-lg bg-brand px-3 py-2 text-sm font-bold text-zinc-950">
                     <Play size={15} /> Start / retake
                   </button>
-                  <button type="button" onClick={() => void deleteQuiz(quiz.id)} className="flex items-center gap-2 rounded-lg border border-red-200 px-3 py-2 text-sm font-bold text-red-600">
+                  <button type="button" onClick={() => setQuizToDelete(quiz)} className="flex items-center gap-2 rounded-lg border border-red-200 px-3 py-2 text-sm font-bold text-red-600">
                     <Trash2 size={15} /> Delete
                   </button>
                 </div>
@@ -120,6 +139,15 @@ export function PastQuizzes({ quizzes, onRefresh, onRetake, onReview }: Props) {
           </div>
         )}
       </section>
+      <ConfirmationModal
+        open={quizToDelete !== null}
+        title="Delete quiz?"
+        message={`Delete "${quizToDelete?.title ?? ''}" and all of its attempt history? This cannot be undone.`}
+        cancelLabel="Keep quiz"
+        confirmLabel="Delete quiz"
+        onCancel={() => setQuizToDelete(null)}
+        onConfirm={() => void deleteQuiz()}
+      />
     </div>
   )
 }

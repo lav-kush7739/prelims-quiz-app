@@ -38,8 +38,14 @@ export function validateQuizJson(value: unknown): QuizData {
       throw new Error(`Question ${index + 1} has an invalid "correctIndex".`)
     }
 
+    const tagCandidates = [item.tag, item.topic, item.microTheme]
+    const tag = tagCandidates.find(
+      (candidate): candidate is string => typeof candidate === 'string' && candidate.trim().length > 0,
+    )?.trim()
+
     return {
       id: typeof item.id === 'number' || typeof item.id === 'string' ? item.id : index + 1,
+      tag,
       question: item.question.trim(),
       options: item.options as string[],
       correctIndex: item.correctIndex,
@@ -66,6 +72,7 @@ export const sampleQuiz: QuizData = {
   questions: [
     {
       id: 1,
+      tag: 'Constitutional Amendments',
       question: 'Which Article of the Indian Constitution deals with constitutional amendments?',
       options: ['Article 13', 'Article 32', 'Article 368', 'Article 356'],
       correctIndex: 2,

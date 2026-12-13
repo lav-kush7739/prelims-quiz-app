@@ -17,9 +17,14 @@ create table public.quiz_attempts (
   time_taken_seconds integer not null,
   timer_limit_seconds integer not null,
   user_answers jsonb not null,
+  quiz_data jsonb,
   auto_submitted boolean default false,
   completed_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
+
+-- Existing attempts can keep using the current quiz as a fallback.
+alter table public.quiz_attempts
+  add column if not exists quiz_data jsonb;
 
 alter table public.quizzes enable row level security;
 alter table public.quiz_attempts enable row level security;

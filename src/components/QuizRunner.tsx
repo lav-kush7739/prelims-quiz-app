@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUp, ChevronLeft, ChevronRight, Clock3, Send } from 'lucide-react'
+import { ConfirmationModal } from './ConfirmationModal'
 import { supabase } from '../lib/supabase'
 import type { QuizAttempt, QuizData } from '../types'
 
@@ -25,23 +26,30 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
   const [remaining, setRemaining] = useState(timerLimit)
   const [page, setPage] = useState(0)
   const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [showExitConfirmation, setShowExitConfirmation] = useState(false)
   const [showSubmit, setShowSubmit] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const submittedRef = useRef(false)
   const answersRef = useRef<Record<string, number>>({})
-  const startedAt = useRef(Date.now())
+  const startedAtMonotonic = useRef<number | null>(null)
+  const deadlineMonotonic = useRef<number | null>(null)
+  const mountedRef = useRef(true)
   const pageSize = 10
   const pageCount = Math.ceil(quiz.questions.length / pageSize)
   const start = page * pageSize
   const visibleQuestions = quiz.questions.slice(start, start + pageSize)
   const answeredCount = Object.keys(answers).length
 
-  async function submitAttempt(autoSubmitted: boolean) {
+  const submitAttempt = useCallback(async (autoSubmitted: boolean) => {
     if (submittedRef.current) return
     submittedRef.current = true
     setSubmitting(true)
-    const elapsed = Math.min(timerLimit, Math.max(0, Math.round((Date.now() - startedAt.current) / 1000)))
+    const submittedAt = performance.now()
+    const elapsed = Math.min(
+      timerLimit,
+      Math.max(0, Math.round((submittedAt - (startedAtMonotonic.current ?? submittedAt)) / 1000)),
+    )
     const submittedAnswers = answersRef.current
     let score = 0
     quiz.questions.forEach((question, index) => {
@@ -49,56 +57,84 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
     })
 
     let savedId: string | null = null
+    let saveError = !supabase
+      ? 'This attempt was not saved because Supabase is unavailable.'
+      : !quizId
+        ? 'This quiz is not saved to the library, so this attempt cannot be saved to history.'
+        : undefined
     if (supabase && quizId) {
-      const { data, error } = await supabase
-        .from('quiz_attempts')
-        .insert({
-          user_id: userId,
-          quiz_id: quizId,
+      try {
+        const { data, error } = await supabase
+          .from('quiz_attempts')
+          .insert({
+            user_id: userId,
+            quiz_id: quizId,
+            score,
+            total_questions: quiz.questions.length,
+            time_taken_seconds: elapsed,
+            timer_limit_seconds: timerLimit,
+            user_answers: submittedAnswers,
+            quiz_data: quiz,
+            auto_submitted: autoSubmitted,
+          })
+          .select()
+          .single()
+        if (error) throw error
+        if (!data) throw new Error('The save request returned no attempt.')
+        savedId = data.id
+        saveError = undefined
+      } catch (error) {
+        saveError = error instanceof Error ? error.message : 'The attempt could not be saved to history.'
+      }
+    }
+
+    if (mountedRef.current) {
+      onFinished(
+        {
+          id: savedId ?? `local-${Date.now()}`,
+          quiz_id: quizId ?? 'local',
           score,
           total_questions: quiz.questions.length,
           time_taken_seconds: elapsed,
           timer_limit_seconds: timerLimit,
           user_answers: submittedAnswers,
           auto_submitted: autoSubmitted,
-        })
-        .select()
-        .single()
-      if (!error && data) savedId = data.id
+          completed_at: new Date().toISOString(),
+          quiz_title: quiz.title,
+          quiz_data: quiz,
+          save_error: saveError,
+        },
+        quiz,
+        autoSubmitted,
+      )
     }
-
-    onFinished(
-      {
-        id: savedId ?? `local-${Date.now()}`,
-        quiz_id: quizId ?? 'local',
-        score,
-        total_questions: quiz.questions.length,
-        time_taken_seconds: elapsed,
-        timer_limit_seconds: timerLimit,
-        user_answers: submittedAnswers,
-        auto_submitted: autoSubmitted,
-        completed_at: new Date().toISOString(),
-        quiz_title: quiz.title,
-        quiz_data: quiz,
-      },
-      quiz,
-      autoSubmitted,
-    )
-  }
+  }, [onFinished, quiz, quizId, timerLimit, userId])
 
   useEffect(() => {
+    mountedRef.current = true
+    const now = performance.now()
+    if (startedAtMonotonic.current === null) startedAtMonotonic.current = now
+    if (deadlineMonotonic.current === null) {
+      deadlineMonotonic.current = startedAtMonotonic.current + timerLimit * 1000
+    }
+
     const interval = window.setInterval(() => {
-      setRemaining((value) => {
-        if (value <= 1) {
-          window.clearInterval(interval)
-          void submitAttempt(true)
-          return 0
-        }
-        return value - 1
-      })
-    }, 1000)
-    return () => window.clearInterval(interval)
-  }, [])
+      const remainingSeconds = Math.max(
+        0,
+        Math.ceil(((deadlineMonotonic.current ?? now) - performance.now()) / 1000),
+      )
+      setRemaining(remainingSeconds)
+
+      if (remainingSeconds === 0) {
+        window.clearInterval(interval)
+        void submitAttempt(true)
+      }
+    }, 250)
+    return () => {
+      mountedRef.current = false
+      window.clearInterval(interval)
+    }
+  }, [submitAttempt, timerLimit])
 
   useEffect(() => {
     function updateScrollButton() {
@@ -109,11 +145,9 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
   }, [])
 
   function chooseAnswer(questionIndex: number, optionIndex: number) {
-    setAnswers((current) => {
-      const next = { ...current, [String(questionIndex)]: optionIndex }
-      answersRef.current = next
-      return next
-    })
+    const next = { ...answersRef.current, [String(questionIndex)]: optionIndex }
+    answersRef.current = next
+    setAnswers(next)
   }
 
   function pageAnswered(pageIndex: number) {
@@ -132,6 +166,12 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
     else void submitAttempt(false)
   }
 
+  function goToPage(pageIndex: number) {
+    if (pageIndex === page) return
+    setPage(pageIndex)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <main className="min-h-screen bg-canvas">
       <header className="sticky top-0 z-20 border-b border-line bg-ink/95 backdrop-blur">
@@ -143,7 +183,14 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
         </div>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 lg:px-8">
           <div>
-            <button type="button" onClick={onExit} className="text-xs font-bold text-muted hover:text-brand">Exit quiz</button>
+            <button
+              type="button"
+              onClick={() => setShowExitConfirmation(true)}
+              disabled={submitting}
+              className="text-xs font-bold text-muted hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Exit quiz
+            </button>
             <h1 className="mt-1 text-lg font-bold text-zinc-100">{quiz.title}</h1>
           </div>
           <div className="flex items-center gap-3">
@@ -170,7 +217,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
               <button
                 key={index}
                 type="button"
-                onClick={() => setPage(index)}
+                onClick={() => goToPage(index)}
                 className={`relative grid h-9 w-9 place-items-center rounded-lg text-sm font-bold ${
                   index === page ? 'bg-brand text-zinc-950' : 'border border-line bg-surface text-zinc-300 hover:border-interactive'
                 }`}
@@ -222,7 +269,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
           <button
             type="button"
             disabled={page === 0}
-            onClick={() => setPage((value) => value - 1)}
+            onClick={() => goToPage(page - 1)}
             className="flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-3 font-bold text-zinc-300 disabled:opacity-40"
           >
             <ChevronLeft size={18} /> Previous
@@ -230,7 +277,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
           {page < pageCount - 1 ? (
             <button
               type="button"
-              onClick={() => setPage((value) => value + 1)}
+              onClick={() => goToPage(page + 1)}
               className="flex items-center gap-2 rounded-xl bg-brand px-5 py-3 font-bold text-zinc-950"
             >
               Next <ChevronRight size={18} />
@@ -264,6 +311,16 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
           </div>
         </div>
       )}
+
+      <ConfirmationModal
+        open={showExitConfirmation}
+        title="Exit quiz?"
+        message="Your answers will be lost if you exit now."
+        cancelLabel="Continue quiz"
+        confirmLabel="Exit quiz"
+        onCancel={() => setShowExitConfirmation(false)}
+        onConfirm={onExit}
+      />
 
       {showScrollTop && (
         <button

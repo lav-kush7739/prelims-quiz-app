@@ -171,10 +171,15 @@ export function QuizSetup({ quizzes, userId, onRefresh, onStart }: Props) {
                   key={quiz.id}
                   type="button"
                   onClick={() => setSelected({ quiz: quiz.quiz_data, id: quiz.id })}
+                  aria-pressed={selected?.id === quiz.id}
                   className={`w-full rounded-xl border px-3 py-3 text-left transition ${
                     selected?.id === quiz.id ? 'border-brand bg-brand/10' : 'border-line bg-surface hover:border-interactive'
                   }`}
                 >
+                  <span className="block font-bold text-zinc-100">{quiz.title}</span>
+                  <span className="mt-1 block text-sm text-muted">
+                    {quiz.question_count} question{quiz.question_count === 1 ? '' : 's'}
+                  </span>
                 </button>
               ))}
             </div>

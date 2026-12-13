@@ -83,6 +83,7 @@ export default function App() {
   if (screen.name === 'results') {
     return (
       <QuizResults
+        key={screen.attempt.id}
         attempt={screen.attempt}
         quiz={screen.quiz}
         autoSubmitted={screen.autoSubmitted}
