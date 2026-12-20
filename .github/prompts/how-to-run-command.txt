@@ -1,0 +1,85 @@
+Here is the whole thing as a checklist. You do all of it once, and it takes 8 batches for Pass 1 plus a handful of other messages.
+
+Step 0: One-time setup (10 min)
+Create a new Claude Project called "Prelims Economy PYQ".
+Paste the final prompt (the revised prompt plus the EXECUTION PROTOCOL block) into Project instructions.
+Split your 200-question file into batches of 25 using this script. Save it as split.py next to questions.json:
+
+import json
+qs = json.load(open("questions.json"))
+for i in range(0, len(qs), 25):
+    json.dump(qs[i:i+25], open(f"batch_{i//25+1}.json", "w"), indent=2)
+print(len(qs), "questions ->", (len(qs)+24)//25, "batches")
+
+You'll get batch_1.json to batch_8.json. If the file is a top-level object rather than a list, tell me and I'll adjust the script.
+
+Step 1: Pass 1, tag all questions (8 chats of 1 message each)
+
+For each batch, start a new chat inside the Project (so history doesn't pile up), attach or paste batch_N.json, and send:
+
+Run Pass 1 on this batch.
+
+Then save the JSON it returns as tagged_N.json.
+
+Check batch 1 carefully before going on. Look at the fields, the elimination paths, and whether the sources look real. If you want changes, fix them now. Redoing one batch is cheap, redoing eight is not.
+
+If a reply gets cut off or gets sloppy, use 15 questions per batch instead of 25.
+
+Step 2: Merge (1 min)
+
+Save this as merge.py and run it:
+import json, glob
+allq = []
+for f in sorted(glob.glob("tagged_*.json")):
+    allq += json.load(open(f))
+json.dump(allq, open("tagged_all.json", "w"), indent=2)
+print(len(allq), "tagged questions")
+
+Step 3: Pass 2, aggregate analysis (1 new chat)
+
+Start a new chat in the Project, attach tagged_all.json, and send:
+
+Run Pass 2.
+
+Save the output as analysis.md.
+
+Step 4: Pass 3, 2027 forecast and score plan (same chat as Pass 2)
+
+Run Pass 3.
+
+Save the output as forecast.md
+
+Step 5: Pass 4, mock-question seed files (about 10 messages)
+
+In the same chat, send one message per topic cluster:
+
+Pass 4: Macro basics & national income
+
+then the same for each of the other nine topics, and finally:
+
+Pass 4: index file
+
+Save each reply as its own .md file.
+
+Step 6: Generate mock papers (later, as needed)
+
+Start a new chat, attach the index file and 2-3 of the topic files, and say:
+
+Using these concept cards and the blueprint, write 40 MCQs for [topic] in UPSC style, with answers and explanations.
+
+Repeat until you have about 400. It's better to generate 40 at a time than to ask for 400 at once.
+
+Step	What matters most	Suggested model
+Pass 1: tagging and fact-checking, 8 batches	Accuracy and honest web verification. A wrong tag here spreads into everything after it.	Opus 5.5, or Sol if you hit usage limits
+Pass 2: aggregate analysis	Counting. LLMs miscount in their heads, so make the model run code on tagged_all.json instead of counting by eye.	Any model with code execution (Sonnet 5 is fine)
+Pass 3: 2027 forecast	Judgment plus fresh search. One run, and the stakes are highest here.	Opus 5.5
+Pass 4: concept cards, about 10 messages	Volume with consistent format	Sonnet 5 or Sol
+Mock MCQ generation, 40 at a time	Cheap bulk output. Luna is fine for drafting, as long as you verify.	Sonnet 5, Sol, or Luna
+
+Before running all 8 batches, run batch 1 on two models, such as Opus 5.5 and Sol. Then check about 5 questions yourself, looking at:
+
+whether the topic and concept tags match what you'd say;
+whether the elimination path is genuinely usable;
+whether the source URLs exist and support the facts.
+
+Use whichever is better for Pass 1 and 3. If they are close, use the cheaper one.
