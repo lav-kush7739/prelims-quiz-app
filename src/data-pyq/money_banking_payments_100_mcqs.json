@@ -1,0 +1,1305 @@
+{
+  "title": "Money, Banking & Payments - UPSC Prelims Practice",
+  "questions": [
+    {
+      "id": 1,
+      "tag": "Monetary Policy - LAF Corridor & Liquidity",
+      "question": "Consider the following statements:\n1. The Standing Deposit Facility (SDF) allows the RBI to absorb liquidity without providing government securities as collateral.\n2. Balances parked under the SDF count towards the Cash Reserve Ratio but not towards the Statutory Liquidity Ratio.\n3. The Marginal Standing Facility forms the ceiling of the LAF corridor.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 3.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: SDF is uncollateralised by design. 2 is incorrect: It is the reverse: SDF balances are SLR-eligible but do not count for CRR. 3 is correct: MSF is the upper bound, 25 bps above the repo rate."
+    },
+    {
+      "id": 2,
+      "tag": "Monetary Policy - LAF Corridor & Liquidity",
+      "question": "Consider the following statements:\n1. The repo operation is used by the RBI to absorb liquidity against government securities.\n2. The reverse repo operation is used by the RBI to inject liquidity against government securities.\n3. The Bank Rate is currently aligned with the MSF rate.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 3.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is incorrect: This describes reverse repo; a repo injects liquidity. 2 is incorrect: This describes repo; a reverse repo absorbs liquidity. 3 is correct: Both stand at 6.25% after the 4 December 2026 decision."
+    },
+    {
+      "id": 3,
+      "tag": "Monetary Policy - LAF Corridor & Liquidity",
+      "question": "Statement-I: The Standing Deposit Facility strengthens the RBI's ability to absorb a large liquidity surplus.\nStatement-II: Under the SDF, the RBI must give government securities to banks as collateral.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 2,
+      "explanation": "The SDF is uncollateralised, which is exactly why it strengthens absorption."
+    },
+    {
+      "id": 4,
+      "tag": "Monetary Policy - LAF Corridor & Liquidity",
+      "question": "Consider the following pairs (rates after the December 2026 monetary policy):\n1. Standing Deposit Facility rate : 5.75%\n2. Policy repo rate : 5.50%\n3. Marginal Standing Facility rate : 6.50%\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: SDF is repo minus 25 bps. 2 is incorrect: The repo rate is 6.00%. 3 is incorrect: MSF is 6.25%."
+    },
+    {
+      "id": 5,
+      "tag": "Monetary Policy - LAF Corridor & Liquidity",
+      "question": "Consider the following statements:\n1. The SDF was operationalised in April 2022.\n2. The Urjit Patel Committee had recommended such a facility.\n3. All NBFCs registered with the RBI have direct access to the LAF.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: It became effective on 8 April 2022. 2 is correct: Its 2014 report recommended it. 3 is incorrect: Access is limited to eligible banks and Primary Dealers, not NBFCs generally."
+    },
+    {
+      "id": 6,
+      "tag": "Monetary Policy - LAF Corridor & Liquidity",
+      "question": "Which of the following would normally form part of a contractionary monetary policy?\n1. Raising the policy repo rate\n2. Raising the Cash Reserve Ratio\n3. Open market purchase of government securities\nSelect the correct answer using the code given below.",
+      "options": [
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3",
+        "1 and 2 only"
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is correct: A higher repo rate raises the cost of funds. 2 is correct: A higher CRR locks up bank reserves. 3 is incorrect: Purchases inject liquidity and are expansionary."
+    },
+    {
+      "id": 7,
+      "tag": "Monetary Policy - LAF Corridor & Liquidity",
+      "question": "Three rates form the floor, the centre and the ceiling of the RBI's LAF corridor. Which of the following gives them respectively?",
+      "options": [
+        "MSF rate, Repo rate, SDF rate",
+        "Reverse repo rate, Bank Rate, Repo rate",
+        "SDF rate, MSF rate, Repo rate",
+        "SDF rate, Repo rate, MSF rate"
+      ],
+      "correctIndex": 3,
+      "explanation": "SDF is the floor, repo the policy rate and MSF the ceiling. The other orders swap these positions."
+    },
+    {
+      "id": 8,
+      "tag": "Monetary Policy - LAF Corridor & Liquidity",
+      "question": "Match List-I with List-II:\nList-I (Instrument)\nA. Repo\nB. SDF\nC. MSF\nD. Variable Rate Reverse Repo\nList-II (Feature)\n1. Auction-based collateralised absorption\n2. Liquidity injection against securities\n3. Uncollateralised liquidity absorption\n4. Emergency overnight borrowing at a rate above repo\nSelect the correct code.",
+      "options": [
+        "A-3, B-2, C-4, D-1",
+        "A-2, B-3, C-1, D-4",
+        "A-2, B-4, C-3, D-1",
+        "A-2, B-3, C-4, D-1"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct matching: Repo = Liquidity injection against securities; SDF = Uncollateralised liquidity absorption; MSF = Emergency overnight borrowing at a rate above repo; Variable Rate Reverse Repo = Auction-based collateralised absorption. Repo injects; SDF absorbs without collateral; MSF is the penal-rate window; VRRR absorbs through auctions against collateral. Other codes interchange two of these."
+    },
+    {
+      "id": 9,
+      "tag": "Monetary Policy - LAF Corridor & Liquidity",
+      "question": "Arrange the following in chronological order of their introduction, from earliest to latest:\n1. Introduction of the External Benchmark Lending Rate for specified floating-rate loans\n2. Introduction of the Marginal Standing Facility\n3. Operationalisation of the Standing Deposit Facility\n4. Introduction of the Liquidity Adjustment Facility\nSelect the correct answer using the code given below.",
+      "options": [
+        "4 - 2 - 1 - 3",
+        "2 - 4 - 1 - 3",
+        "4 - 1 - 2 - 3",
+        "4 - 2 - 3 - 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "LAF (2000), MSF (2011), external benchmarking (2019), SDF (2022)."
+    },
+    {
+      "id": 10,
+      "tag": "Monetary Policy - MPC & Inflation Targeting",
+      "question": "Consider the following statements:\n1. The Monetary Policy Committee is a constitutional body.\n2. The Union Finance Minister is the ex-officio Chairperson of the MPC.\n3. The MPC targets Wholesale Price Index inflation.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 3.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is incorrect: It is statutory, under the RBI Act, 1934. 2 is incorrect: The RBI Governor chairs it. 3 is incorrect: The target is CPI (Combined) inflation."
+    },
+    {
+      "id": 11,
+      "tag": "Monetary Policy - MPC & Inflation Targeting",
+      "question": "Consider the following statements:\n1. The MPC has six members, three of whom are appointed by the Central Government.\n2. In case of a tie, the Governor has a second or casting vote.\n3. The inflation target for April 2026 to March 2031 is 4% with a tolerance band of 2% to 6%.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 2.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: Three RBI members and three external members. 2 is correct: Provided under the RBI Act. 3 is correct: Notified on 25 March 2026."
+    },
+    {
+      "id": 12,
+      "tag": "Monetary Policy - MPC & Inflation Targeting",
+      "question": "Statement-I: The inflation target in India is decided by the Monetary Policy Committee.\nStatement-II: The Central Government, in consultation with the RBI, notifies the inflation target once every five years.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 3,
+      "explanation": "The government notifies the target under Section 45ZA; the MPC only sets the policy rate to achieve it."
+    },
+    {
+      "id": 13,
+      "tag": "Monetary Policy - MPC & Inflation Targeting",
+      "question": "Consider the following statements:\n1. External members of the MPC hold office for four years.\n2. External members are eligible for immediate reappointment.\n3. The quorum for an MPC meeting is three members.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: Four-year term. 2 is incorrect: They are not eligible for reappointment. 3 is incorrect: The quorum is four."
+    },
+    {
+      "id": 14,
+      "tag": "Monetary Policy - MPC & Inflation Targeting",
+      "question": "With reference to flexible inflation targeting in India, consider the following statements:\n1. The primary objective of monetary policy is price stability while keeping in mind the objective of growth.\n2. The MPC is required to meet at least four times in a year.\n3. The decisions of the MPC are advisory and may be overruled by the Governor.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "2 and 3 only",
+        "1 and 3 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is correct: This is the statutory mandate. 2 is correct: The Act requires at least four meetings a year. 3 is incorrect: MPC decisions are binding on the RBI."
+    },
+    {
+      "id": 15,
+      "tag": "Monetary Policy - MPC & Inflation Targeting",
+      "question": "Arrange the following events in chronological order, from earliest to latest:\n1. Submission of the Urjit Patel Committee report on the monetary policy framework\n2. Second renewal of the 4% inflation target, for 2026-31\n3. Signing of the Monetary Policy Framework Agreement between the Government and the RBI\n4. First meeting of the statutory Monetary Policy Committee to decide the policy rate\nSelect the correct answer using the code given below.",
+      "options": [
+        "1 - 3 - 2 - 4",
+        "1 - 3 - 4 - 2",
+        "1 - 4 - 3 - 2",
+        "3 - 1 - 4 - 2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Report (January 2014), Agreement (February 2015), first MPC decision (October 2016), renewal (March 2026)."
+    },
+    {
+      "id": 16,
+      "tag": "Monetary Policy - MPC & Inflation Targeting",
+      "question": "Which one of the following statements best describes 'flexible inflation targeting' as followed in India?",
+      "options": [
+        "Keeping inflation at exactly the target in every month irrespective of growth",
+        "Fixing the exchange rate so that imported inflation is eliminated",
+        "Aiming at a medium-term inflation target within a tolerance band while also considering growth",
+        "Allowing the government to revise the inflation target at every policy meeting"
+      ],
+      "correctIndex": 2,
+      "explanation": "The band gives room to respond to shocks and growth concerns. The target is not a monthly point, an exchange-rate peg or a meeting-wise choice."
+    },
+    {
+      "id": 17,
+      "tag": "Monetary Policy - MPC & Inflation Targeting",
+      "question": "Consider the following pairs (RBI Act, 1934 and the MPC):\n1. Notification of inflation target : Central Government in consultation with RBI\n2. Chairperson of the MPC : Union Finance Secretary\n3. Constitution of the MPC : Central Government by notification\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: Section 45ZA. 2 is incorrect: The RBI Governor chairs the MPC. 3 is correct: Section 45ZB."
+    },
+    {
+      "id": 18,
+      "tag": "Money Supply, Multiplier & Legal Tender",
+      "question": "Consider the following statements:\n1. Withdrawing cash from a demand deposit immediately reduces M1.\n2. A rise in the currency-deposit ratio increases the money multiplier.\n3. A rise in the Cash Reserve Ratio reduces the money multiplier, other things being equal.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 1.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is incorrect: Currency with public rises by the same amount as deposits fall. 2 is incorrect: It reduces the multiplier. 3 is correct: A higher reserve ratio limits credit creation."
+    },
+    {
+      "id": 19,
+      "tag": "Money Supply, Multiplier & Legal Tender",
+      "question": "Statement-I: Wider adoption of banking habits tends to raise the money multiplier.\nStatement-II: It lowers the currency-deposit ratio, leaving more funds in the banking system for credit creation.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 0,
+      "explanation": "With m = (1+cdr)/(cdr+rdr) and rdr below 1, a lower cdr raises m."
+    },
+    {
+      "id": 20,
+      "tag": "Money Supply, Multiplier & Legal Tender",
+      "question": "Consider the following statements:\n1. M1 excludes currency with the public.\n2. M1 includes time deposits with banks.\n3. M3 is commonly called narrow money.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is incorrect: Currency with the public is a core component of M1. 2 is incorrect: Net time deposits enter M3, not M1. 3 is incorrect: M3 is broad money."
+    },
+    {
+      "id": 21,
+      "tag": "Money Supply, Multiplier & Legal Tender",
+      "question": "Which of the following are components of Reserve Money (M0)?\n1. Currency in circulation\n2. Bankers' deposits with the RBI\n3. Demand deposits held by the public with commercial banks\nSelect the correct answer using the code given below.",
+      "options": [
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3",
+        "1 and 2 only"
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is correct: Part of M0. 2 is correct: Part of M0. 3 is incorrect: These are part of M1, not M0."
+    },
+    {
+      "id": 22,
+      "tag": "Money Supply, Multiplier & Legal Tender",
+      "question": "Consider the following pairs:\n1. Narrow money : M1\n2. Broad money : M1\n3. High-powered money : M4\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: M1 is narrow money. 2 is incorrect: Broad money is M3. 3 is incorrect: High-powered money is M0."
+    },
+    {
+      "id": 23,
+      "tag": "Money Supply, Multiplier & Legal Tender",
+      "question": "Match List-I with List-II:\nList-I (Measure / Ratio)\nA. M0\nB. M1\nC. Currency-deposit ratio\nD. Reserve-deposit ratio\nList-II (Description)\n1. Public's preference for cash relative to deposits\n2. Share of deposits held by banks as reserves\n3. Monetary base created by the central bank\n4. Currency with public plus demand and other deposits\nSelect the correct code.",
+      "options": [
+        "A-3, B-1, C-4, D-2",
+        "A-3, B-4, C-1, D-2",
+        "A-4, B-3, C-1, D-2",
+        "A-3, B-4, C-2, D-1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Correct matching: M0 = Monetary base created by the central bank; M1 = Currency with public plus demand and other deposits; Currency-deposit ratio = Public's preference for cash relative to deposits; Reserve-deposit ratio = Share of deposits held by banks as reserves. Each item is matched with its standard NCERT definition. Other codes interchange two of these."
+    },
+    {
+      "id": 24,
+      "tag": "Money Supply, Multiplier & Legal Tender",
+      "question": "If the reserve ratio is r and there is no currency leakage, which of the following gives the simple deposit multiplier, and its value when r is 20%, respectively?",
+      "options": [
+        "r and 0.2",
+        "1/(1-r) and 1.25",
+        "1/r and 5",
+        "(1-r)/r and 4"
+      ],
+      "correctIndex": 2,
+      "explanation": "The simple multiplier is 1/r = 1/0.2 = 5. The other expressions do not measure total deposits per unit of reserves."
+    },
+    {
+      "id": 25,
+      "tag": "Money Supply, Multiplier & Legal Tender",
+      "question": "Arrange the following lending rate benchmarks in chronological order of their introduction, from earliest to latest:\n1. External Benchmark Lending Rate\n2. Benchmark Prime Lending Rate\n3. Base Rate\n4. Marginal Cost of Funds based Lending Rate\nSelect the correct answer using the code given below.",
+      "options": [
+        "3 - 2 - 4 - 1",
+        "2 - 3 - 4 - 1",
+        "2 - 3 - 1 - 4",
+        "2 - 4 - 3 - 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "BPLR (2003), Base Rate (2010), MCLR (2016), external benchmarking (2019)."
+    },
+    {
+      "id": 26,
+      "tag": "Monetary Operations - OMO & Sterilisation",
+      "question": "Statement-I: Large capital inflows may lead the RBI to sell government securities.\nStatement-II: The RBI may wish to sterilise the rupee liquidity created by its purchase of foreign exchange.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 0,
+      "explanation": "II gives the reason for the securities sale in I."
+    },
+    {
+      "id": 27,
+      "tag": "Monetary Operations - OMO & Sterilisation",
+      "question": "Consider the following statements:\n1. Market Stabilisation Scheme securities were introduced for sterilisation operations.\n2. Proceeds of MSS issuances are freely available to the government to finance its fiscal deficit.\n3. Sale of dollars by the RBI from its reserves injects rupee liquidity.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: MSS began in 2004. 2 is incorrect: They are held in a separate account with the RBI. 3 is incorrect: It drains rupees."
+    },
+    {
+      "id": 28,
+      "tag": "Monetary Operations - OMO & Sterilisation",
+      "question": "During a phase of sharp rupee depreciation and capital outflows, which of the following actions could support the rupee?\n1. Selling US dollars from foreign exchange reserves\n2. Buying US dollars in the spot market\n3. Raising short-term policy rates\nSelect the correct answer using the code given below.",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3",
+        "1 and 3 only"
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is correct: It raises dollar supply. 2 is incorrect: It raises dollar demand and weakens the rupee further. 3 is correct: Higher rates improve the return on rupee assets."
+    },
+    {
+      "id": 29,
+      "tag": "Monetary Operations - OMO & Sterilisation",
+      "question": "Which one of the following best describes 'sterilisation' in monetary management?",
+      "options": [
+        "Writing off non-performing assets from bank balance sheets",
+        "Restricting foreign portfolio investment in government securities",
+        "Withdrawing high-value currency notes from circulation",
+        "Offsetting the money-supply effect of foreign exchange intervention"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sterilisation neutralises liquidity effects. The others describe demonetisation, write-off and capital control."
+    },
+    {
+      "id": 30,
+      "tag": "Monetary Operations - OMO & Sterilisation",
+      "question": "Consider the following pairs of RBI action and immediate effect on rupee liquidity:\n1. Open market purchase of government securities : Injection\n2. Open market sale of government securities : Injection\n3. Purchase of foreign exchange : Absorption\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: The RBI pays rupees. 2 is incorrect: A sale absorbs liquidity. 3 is incorrect: It injects rupees."
+    },
+    {
+      "id": 31,
+      "tag": "Monetary Operations - OMO & Sterilisation",
+      "question": "Match List-I with List-II:\nList-I (Situation)\nA. Surplus liquidity and high inflation\nB. Durable liquidity shortage\nC. Disorderly rupee depreciation\nD. Surge of dollar inflows causing sharp appreciation\nList-II (Likely RBI response)\n1. Open market purchase of securities\n2. Purchase of US dollars\n3. Sale of US dollars\n4. Open market sale of securities\nSelect the correct code.",
+      "options": [
+        "A-4, B-3, C-1, D-2",
+        "A-4, B-1, C-2, D-3",
+        "A-1, B-4, C-3, D-2",
+        "A-4, B-1, C-3, D-2"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct matching: Surplus liquidity and high inflation = Open market sale of securities; Durable liquidity shortage = Open market purchase of securities; Disorderly rupee depreciation = Sale of US dollars; Surge of dollar inflows causing sharp appreciation = Purchase of US dollars. Each response counters the stated pressure. Other codes interchange two of these."
+    },
+    {
+      "id": 32,
+      "tag": "RBI - Statutory Mandate, Balance Sheet & Income",
+      "question": "Consider the following statements:\n1. The Constitution of India empowers the Central Government to issue directions to the RBI.\n2. Such directions can be issued without consulting the RBI Governor.\n3. The RBI is a constitutional body.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 3.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is incorrect: The power is under Section 7 of the RBI Act, 1934. 2 is incorrect: Consultation with the Governor is required. 3 is incorrect: It is a statutory body."
+    },
+    {
+      "id": 33,
+      "tag": "RBI - Statutory Mandate, Balance Sheet & Income",
+      "question": "Statement-I: Section 7 of the RBI Act, 1934 permits the Central Government to give directions to the RBI.\nStatement-II: The RBI was nationalised with effect from 1 January 1949.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 1,
+      "explanation": "Both are true, but the Section 7 power comes from the statute itself and is not explained by the date of nationalisation."
+    },
+    {
+      "id": 34,
+      "tag": "RBI - Statutory Mandate, Balance Sheet & Income",
+      "question": "Consider the following statements:\n1. Interest on government securities is a source of income for the RBI.\n2. Returns on foreign exchange reserves are a source of income for the RBI.\n3. The cost of printing currency notes is a source of income for the RBI.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: A major source. 2 is correct: A major source. 3 is incorrect: It is expenditure."
+    },
+    {
+      "id": 35,
+      "tag": "RBI - Statutory Mandate, Balance Sheet & Income",
+      "question": "Which of the following are functions of the Reserve Bank of India?\n1. Banker to the Central Government\n2. Managing the public debt of the Central Government\n3. Accepting deposits from the general public as a commercial bank\nSelect the correct answer using the code given below.",
+      "options": [
+        "2 and 3 only",
+        "1 and 3 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is correct: A core function. 2 is correct: The RBI is the debt manager. 3 is incorrect: The RBI does not do retail deposit banking."
+    },
+    {
+      "id": 36,
+      "tag": "RBI - Statutory Mandate, Balance Sheet & Income",
+      "question": "Consider the following pairs:\n1. Bimal Jalan Committee : Economic Capital Framework of the RBI\n2. Section 42 of the RBI Act : Cash Reserve Ratio\n3. Section 24 of the Banking Regulation Act : Statutory Liquidity Ratio\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is correct: The 2019 report. 2 is correct: CRR provision. 3 is correct: SLR provision."
+    },
+    {
+      "id": 37,
+      "tag": "RBI - Statutory Mandate, Balance Sheet & Income",
+      "question": "Arrange the following in chronological order, from earliest to latest:\n1. Establishment of NABARD\n2. Establishment of the Reserve Bank of India\n3. Nationalisation of the Reserve Bank of India\n4. Submission of the Bimal Jalan Committee report on the Economic Capital Framework\nSelect the correct answer using the code given below.",
+      "options": [
+        "2 - 1 - 3 - 4",
+        "2 - 3 - 1 - 4",
+        "3 - 2 - 1 - 4",
+        "2 - 3 - 4 - 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "RBI (1935), nationalisation (1949), NABARD (1982), Jalan report (2019)."
+    },
+    {
+      "id": 38,
+      "tag": "RBI - Statutory Mandate, Balance Sheet & Income",
+      "question": "Match List-I with List-II:\nList-I (Provision)\nA. Section 7, RBI Act\nB. Section 22, RBI Act\nC. Section 42, RBI Act\nD. Section 24, Banking Regulation Act\nList-II (Subject)\n1. Cash reserves of scheduled banks\n2. Central Government directions to the RBI\n3. Sole right to issue bank notes\n4. Maintenance of liquid assets\nSelect the correct code.",
+      "options": [
+        "A-2, B-3, C-4, D-1",
+        "A-2, B-3, C-1, D-4",
+        "A-2, B-1, C-3, D-4",
+        "A-3, B-2, C-1, D-4"
+      ],
+      "correctIndex": 1,
+      "explanation": "Correct matching: Section 7, RBI Act = Central Government directions to the RBI; Section 22, RBI Act = Sole right to issue bank notes; Section 42, RBI Act = Cash reserves of scheduled banks; Section 24, Banking Regulation Act = Maintenance of liquid assets. These are the standard statutory locations of the four powers and obligations. Other codes interchange two of these."
+    },
+    {
+      "id": 39,
+      "tag": "Commercial Banking - Balance Sheet, Reserves & LoLR",
+      "question": "Consider the following statements:\n1. Customer deposits appear as assets on a commercial bank's balance sheet.\n2. Loans given by a bank appear as liabilities.\n3. Money at call and short notice lent by a bank is an asset.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 3.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is incorrect: They are liabilities. 2 is incorrect: They are assets. 3 is correct: It is a claim of the bank."
+    },
+    {
+      "id": 40,
+      "tag": "Commercial Banking - Balance Sheet, Reserves & LoLR",
+      "question": "Statement-I: The RBI's role as lender of last resort means it lends directly to industries in distress.\nStatement-II: The lender of last resort function provides emergency liquidity to banks facing temporary liquidity stress.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 3,
+      "explanation": "Support is to solvent banks, not directly to industry."
+    },
+    {
+      "id": 41,
+      "tag": "Commercial Banking - Balance Sheet, Reserves & LoLR",
+      "question": "Which of the following are assets of a commercial bank?\n1. Loans and advances\n2. Investment in government securities\n3. Savings deposits of customers\nSelect the correct answer using the code given below.",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: Claim on borrowers. 2 is correct: Investment holding. 3 is incorrect: A liability owed to depositors."
+    },
+    {
+      "id": 42,
+      "tag": "Commercial Banking - Balance Sheet, Reserves & LoLR",
+      "question": "Consider the following statements:\n1. CRR is maintained by banks as cash balances with the RBI.\n2. SLR can be maintained in the form of gold and approved securities, apart from cash.\n3. The RBI does not pay interest to banks on CRR balances.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is correct: Held with the RBI. 2 is correct: These are eligible liquid assets. 3 is correct: CRR earns no interest."
+    },
+    {
+      "id": 43,
+      "tag": "Commercial Banking - Balance Sheet, Reserves & LoLR",
+      "question": "Consider the following pairs of item and its classification in a commercial bank's balance sheet:\n1. Term deposits : Asset\n2. Borrowings from the RBI : Liability\n3. Balances with the RBI : Liability\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is incorrect: Deposits are liabilities. 2 is correct: Owed to the RBI. 3 is incorrect: They are the bank's assets."
+    },
+    {
+      "id": 44,
+      "tag": "Commercial Banking - Balance Sheet, Reserves & LoLR",
+      "question": "Lender of last resort, banker to the government and custodian of foreign exchange reserves are roles of the RBI. Which of the following best describes the beneficiary or object of each, respectively?",
+      "options": [
+        "Banks in temporary liquidity stress, the government's accounts, external reserves",
+        "The government's accounts, banks in liquidity stress, external reserves",
+        "External reserves, the government's accounts, banks in liquidity stress",
+        "Private industries, public sector banks, bank credit"
+      ],
+      "correctIndex": 0,
+      "explanation": "Each role has a distinct object; the other options swap them."
+    },
+    {
+      "id": 45,
+      "tag": "NBFC Regulation - Scale-Based Framework",
+      "question": "Statement-I: The RBI currently identifies Upper Layer NBFCs only through a parametric scoring model.\nStatement-II: A single absolute criterion is simpler and more transparent than a parametric scoring method.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 3,
+      "explanation": "The June 2026 amendment replaced scoring with a ₹1 lakh crore asset-size criterion; II states the advantage of an absolute criterion."
+    },
+    {
+      "id": 46,
+      "tag": "NBFC Regulation - Scale-Based Framework",
+      "question": "Consider the following statements:\n1. Scale-Based Regulation classifies NBFCs into four layers.\n2. The NPA classification norm for NBFCs has been harmonised at more than 90 days overdue.\n3. The ceiling on IPO financing by NBFCs is ₹10 crore per borrower.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: Base, Middle, Upper and Top. 2 is correct: Phased harmonisation under SBR. 3 is incorrect: It is ₹1 crore per borrower."
+    },
+    {
+      "id": 47,
+      "tag": "NBFC Regulation - Scale-Based Framework",
+      "question": "Consider the following pairs of entity and principal regulator:\n1. Venture Capital Funds : IRDAI\n2. Insurance companies : SEBI\n3. Housing Finance Companies : SEBI\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is incorrect: SEBI regulates them. 2 is incorrect: IRDAI regulates them. 3 is incorrect: HFCs are regulated by the RBI (since 2019); the NHB handles supervision."
+    },
+    {
+      "id": 48,
+      "tag": "NBFC Regulation - Scale-Based Framework",
+      "question": "Match List-I with List-II:\nList-I (SBR Layer)\nA. Base Layer\nB. Middle Layer\nC. Upper Layer\nD. Top Layer\nList-II (Description)\n1. Large NBFCs subject to enhanced regulation\n2. Smaller non-deposit-taking NBFCs with lighter regulation\n3. Includes all deposit-taking NBFCs\n4. Ideally empty unless systemic risk rises sharply\nSelect the correct code.",
+      "options": [
+        "A-3, B-2, C-1, D-4",
+        "A-2, B-3, C-4, D-1",
+        "A-2, B-3, C-1, D-4",
+        "A-2, B-1, C-3, D-4"
+      ],
+      "correctIndex": 2,
+      "explanation": "Correct matching: Base Layer = Smaller non-deposit-taking NBFCs with lighter regulation; Middle Layer = Includes all deposit-taking NBFCs; Upper Layer = Large NBFCs subject to enhanced regulation; Top Layer = Ideally empty unless systemic risk rises sharply. The layers reflect rising regulatory intensity. Other codes interchange two of these."
+    },
+    {
+      "id": 49,
+      "tag": "NBFC Regulation - Scale-Based Framework",
+      "question": "Under RBI's Scale-Based Regulation, which of the following gives the layers in ascending order of regulatory intensity?",
+      "options": [
+        "Base, Upper, Middle, Top",
+        "Middle, Base, Top, Upper",
+        "Base, Middle, Upper, Top",
+        "Top, Upper, Middle, Base"
+      ],
+      "correctIndex": 2,
+      "explanation": "Intensity rises from the Base Layer to the Top Layer."
+    },
+    {
+      "id": 50,
+      "tag": "NBFC Regulation - Scale-Based Framework",
+      "question": "Arrange the following in chronological order, from earliest to latest:\n1. Scale-Based Regulation coming into effect\n2. Amendment to the RBI Act strengthening compulsory registration of NBFCs\n3. Announcement of the Scale-Based Regulation framework\n4. Adoption of the ₹1 lakh crore criterion for the Upper Layer\nSelect the correct answer using the code given below.",
+      "options": [
+        "2 - 3 - 1 - 4",
+        "3 - 2 - 1 - 4",
+        "2 - 3 - 4 - 1",
+        "2 - 1 - 3 - 4"
+      ],
+      "correctIndex": 0,
+      "explanation": "1997, October 2021, October 2022 and June 2026."
+    },
+    {
+      "id": 51,
+      "tag": "Deposit Insurance - DICGC",
+      "question": "Consider the following statements:\n1. DICGC insurance of ₹5 lakh applies separately to each branch of a bank.\n2. The ₹5 lakh limit covers only principal and excludes interest.\n3. Deposits of State Governments are insured by DICGC.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 3.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is incorrect: Deposits across branches of one bank are aggregated. 2 is incorrect: It covers principal and interest. 3 is incorrect: Government deposits are excluded."
+    },
+    {
+      "id": 52,
+      "tag": "Deposit Insurance - DICGC",
+      "question": "Statement-I: From April 2026, all insured banks no longer pay a single flat rate of deposit insurance premium.\nStatement-II: DICGC has implemented a risk-based premium framework that links premium to a bank's risk assessment.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 0,
+      "explanation": "II is the reason premiums are now differentiated."
+    },
+    {
+      "id": 53,
+      "tag": "Deposit Insurance - DICGC",
+      "question": "Consider the following statements:\n1. Foreign bank branches operating in India are excluded from DICGC cover.\n2. Regional Rural Banks are excluded from DICGC cover.\n3. Primary cooperative societies are covered by DICGC.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is incorrect: They are covered. 2 is incorrect: They are covered. 3 is incorrect: They are excluded."
+    },
+    {
+      "id": 54,
+      "tag": "Deposit Insurance - DICGC",
+      "question": "Which of the following deposits are NOT covered by DICGC?\n1. Inter-bank deposits\n2. Deposits of foreign governments\n3. Savings deposits of individuals in an urban cooperative bank\nSelect the correct answer using the code given below.",
+      "options": [
+        "2 and 3 only",
+        "1 and 3 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is correct: Excluded. 2 is correct: Excluded. 3 is incorrect: Covered, up to the limit."
+    },
+    {
+      "id": 55,
+      "tag": "Deposit Insurance - DICGC",
+      "question": "Consider the following pairs:\n1. Coverage limit per depositor per bank in the same right and capacity : ₹5 lakh\n2. Time limit for interim insured payout when a bank is under RBI restrictions : 90 days\n3. Ownership of DICGC : Wholly-owned subsidiary of SEBI\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: Current limit. 2 is correct: 2021 amendment. 3 is incorrect: DICGC is a wholly-owned subsidiary of the RBI."
+    },
+    {
+      "id": 56,
+      "tag": "Deposit Insurance - DICGC",
+      "question": "Arrange the following in chronological order, from earliest to latest:\n1. Formation of DICGC by merger with the Credit Guarantee Corporation of India\n2. Establishment of the Deposit Insurance Corporation\n3. Introduction of the risk-based premium framework\n4. Raising of the insurance cover to ₹5 lakh\nSelect the correct answer using the code given below.",
+      "options": [
+        "2 - 1 - 4 - 3",
+        "1 - 2 - 4 - 3",
+        "2 - 1 - 3 - 4",
+        "2 - 4 - 1 - 3"
+      ],
+      "correctIndex": 0,
+      "explanation": "1962, 1978, 2020 and 2026 respectively."
+    },
+    {
+      "id": 57,
+      "tag": "Deposit Insurance - DICGC",
+      "question": "A depositor holds, in the same right and capacity, ₹4 lakh principal at one branch and ₹3 lakh principal at another branch of the same insured bank. What is the maximum DICGC cover?",
+      "options": [
+        "₹10 lakh",
+        "₹7 lakh",
+        "₹4 lakh",
+        "₹5 lakh"
+      ],
+      "correctIndex": 3,
+      "explanation": "Branch deposits are aggregated and capped at ₹5 lakh, including interest."
+    },
+    {
+      "id": 58,
+      "tag": "Deposit Insurance - DICGC",
+      "question": "Consider the following statements:\n1. Deposit insurance premium is borne by the insured bank and not charged to depositors.\n2. Local Area Banks are covered by DICGC.\n3. The 2021 amendment provides for interim payment to depositors without waiting for liquidation.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 3.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: Banks pay it. 2 is correct: They are insured commercial banks. 3 is correct: Payment within 90 days when restrictions are imposed."
+    },
+    {
+      "id": 59,
+      "tag": "Banking Regulation - Basel III & Stressed Assets",
+      "question": "Consider the following statements:\n1. Basel III norms are issued by the Basel Committee on Banking Supervision.\n2. A higher Interest Coverage Ratio indicates stronger debt-servicing ability.\n3. The minimum capital adequacy ratio for banks in India is prescribed by the RBI.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 3.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: It is the standard setter. 2 is correct: Earnings cover interest more times over. 3 is correct: Banks cannot set it themselves."
+    },
+    {
+      "id": 60,
+      "tag": "Banking Regulation - Basel III & Stressed Assets",
+      "question": "Statement-I: A firm with an Interest Coverage Ratio below 1 is under debt-servicing stress.\nStatement-II: Its earnings before interest and tax comfortably exceed its interest expense.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 2,
+      "explanation": "An ICR below 1 means EBIT is less than interest expense."
+    },
+    {
+      "id": 61,
+      "tag": "Banking Regulation - Basel III & Stressed Assets",
+      "question": "Consider the following statements:\n1. The RBI's minimum CRAR for scheduled commercial banks is 9%.\n2. The capital conservation buffer is 2.5%.\n3. The Liquidity Coverage Ratio is designed to cover a 30-day stress horizon.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is correct: Higher than the Basel minimum of 8%. 2 is correct: Held over the minimum. 3 is correct: NSFR takes a one-year view."
+    },
+    {
+      "id": 62,
+      "tag": "Banking Regulation - Basel III & Stressed Assets",
+      "question": "Match List-I with List-II:\nList-I (Ratio)\nA. CRAR\nB. LCR\nC. NSFR\nD. Leverage ratio\nList-II (What it measures)\n1. Stable funding relative to required stable funding\n2. Tier 1 capital relative to total exposure\n3. Capital relative to risk-weighted assets\n4. High-quality liquid assets against 30-day stressed outflows\nSelect the correct code.",
+      "options": [
+        "A-3, B-4, C-2, D-1",
+        "A-3, B-4, C-1, D-2",
+        "A-3, B-1, C-4, D-2",
+        "A-4, B-3, C-1, D-2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Correct matching: CRAR = Capital relative to risk-weighted assets; LCR = High-quality liquid assets against 30-day stressed outflows; NSFR = Stable funding relative to required stable funding; Leverage ratio = Tier 1 capital relative to total exposure. Basel III uses capital, liquidity and leverage measures together. Other codes interchange two of these."
+    },
+    {
+      "id": 63,
+      "tag": "Banking Regulation - Basel III & Stressed Assets",
+      "question": "Consider the following statements about stressed asset resolution in India:\n1. The Insolvency and Bankruptcy Code was enacted in 2016.\n2. NARCL was set up to take over large stressed assets of banks.\n3. S4A was introduced by SEBI for listed companies' debt.\nSelect the correct answer using the code given below.",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: Enacted in 2016. 2 is correct: NARCL is the government-backed asset reconstruction company. 3 is incorrect: S4A was an RBI scheme of 2016."
+    },
+    {
+      "id": 64,
+      "tag": "Banking Regulation - Basel III & Stressed Assets",
+      "question": "Arrange the following in chronological order, from earliest to latest:\n1. Enactment of the Insolvency and Bankruptcy Code\n2. Enactment of the SARFAESI Act\n3. Incorporation of NARCL\n4. Introduction of the Inter-Creditor Agreement under Project Sashakt\nSelect the correct answer using the code given below.",
+      "options": [
+        "2 - 4 - 1 - 3",
+        "2 - 1 - 3 - 4",
+        "2 - 1 - 4 - 3",
+        "1 - 2 - 4 - 3"
+      ],
+      "correctIndex": 2,
+      "explanation": "SARFAESI (2002), IBC (2016), ICA (2018), NARCL (2021)."
+    },
+    {
+      "id": 65,
+      "tag": "Banking Regulation - Basel III & Stressed Assets",
+      "question": "Capital adequacy ratio, Liquidity Coverage Ratio and Interest Coverage Ratio primarily assess, respectively:",
+      "options": [
+        "A borrower's ability to pay interest, a bank's short-term liquidity, a bank's capital",
+        "A bank's short-term liquidity, a bank's capital, a borrower's ability to pay interest",
+        "A bank's profitability, a bank's deposit growth, a borrower's collateral value",
+        "A bank's loss-absorbing capital, a bank's short-term liquidity, a borrower's ability to pay interest"
+      ],
+      "correctIndex": 3,
+      "explanation": "The distractors swap or replace what each ratio measures."
+    },
+    {
+      "id": 66,
+      "tag": "Differentiated & Cooperative Banking",
+      "question": "With reference to Urban Cooperative Banks, consider the following statements:\n1. Their banking functions are regulated by the RBI.\n2. The Banking Regulation (Amendment) Act, 2020 enabled them to raise capital through shares, subject to RBI approval.\n3. Their banking business is supervised by local boards set up by State Governments.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "2 and 3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: RBI regulates banking functions. 2 is correct: Enabled by the 2020 amendment. 3 is incorrect: No such State boards supervise banking functions."
+    },
+    {
+      "id": 67,
+      "tag": "Differentiated & Cooperative Banking",
+      "question": "Statement-I: Small Finance Banks are expected to further financial inclusion.\nStatement-II: Small Finance Banks are licensed under the Banking Regulation Act, 1949.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 1,
+      "explanation": "The licence is their legal basis; their inclusion role comes from their target clientele and lending obligations."
+    },
+    {
+      "id": 68,
+      "tag": "Differentiated & Cooperative Banking",
+      "question": "Consider the following statements:\n1. A wholly owned subsidiary of a foreign bank in India needs a minimum paid-up voting equity capital of ₹500 crore.\n2. The Service Area Approach was linked to the Lead Bank Scheme.\n3. Small and marginal farmers are among the target groups of Small Finance Banks.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is correct: Prescribed by the RBI. 2 is correct: Introduced in 1989. 3 is correct: Part of their mandate."
+    },
+    {
+      "id": 69,
+      "tag": "Differentiated & Cooperative Banking",
+      "question": "Consider the following pairs:\n1. Lead Bank Scheme : District-level coordination of credit\n2. Payments Bank : Cannot issue credit cards\n3. Regional Rural Bank : Sponsored by a commercial bank\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is correct: Its area approach. 2 is correct: No lending activity is allowed. 3 is correct: Each RRB has a sponsor bank."
+    },
+    {
+      "id": 70,
+      "tag": "Differentiated & Cooperative Banking",
+      "question": "Arrange the following in chronological order, from earliest to latest:\n1. Introduction of the Service Area Approach\n2. Establishment of Regional Rural Banks\n3. Issue of licensing guidelines for Small Finance Banks\n4. Introduction of the Lead Bank Scheme\nSelect the correct answer using the code given below.",
+      "options": [
+        "4 - 2 - 3 - 1",
+        "4 - 1 - 2 - 3",
+        "4 - 2 - 1 - 3",
+        "2 - 4 - 1 - 3"
+      ],
+      "correctIndex": 2,
+      "explanation": "1969, 1975, 1989 and 2014 respectively."
+    },
+    {
+      "id": 71,
+      "tag": "Differentiated & Cooperative Banking",
+      "question": "Match List-I with List-II:\nList-I (Institution)\nA. Payments Bank\nB. Small Finance Bank\nC. Regional Rural Bank\nD. Urban Cooperative Bank\nList-II (Feature)\n1. Member-owned bank serving mainly urban and semi-urban areas\n2. Has a sponsor bank\n3. Accepts limited deposits but cannot lend\n4. Deposits and lending focused on underserved segments\nSelect the correct code.",
+      "options": [
+        "A-4, B-3, C-2, D-1",
+        "A-3, B-2, C-4, D-1",
+        "A-3, B-4, C-1, D-2",
+        "A-3, B-4, C-2, D-1"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct matching: Payments Bank = Accepts limited deposits but cannot lend; Small Finance Bank = Deposits and lending focused on underserved segments; Regional Rural Bank = Has a sponsor bank; Urban Cooperative Bank = Member-owned bank serving mainly urban and semi-urban areas. The four differ in ownership and lending powers. Other codes interchange two of these."
+    },
+    {
+      "id": 72,
+      "tag": "PSB Governance - FSIB",
+      "question": "Consider the following statements:\n1. The Governor of the RBI is the ex-officio Chairperson of the FSIB.\n2. The FSIB replaced the Banks Board Bureau in 2022.\n3. The FSIB's recommendations extend to public sector insurance companies.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 2.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is incorrect: The Chairperson is appointed by the Central Government. 2 is correct: It succeeded the BBB. 3 is correct: It covers PSBs, financial institutions and public sector insurers."
+    },
+    {
+      "id": 73,
+      "tag": "PSB Governance - FSIB",
+      "question": "Statement-I: The FSIB has a wider remit than the original Banks Board Bureau.\nStatement-II: It recommends appointments for public sector insurance companies and financial institutions besides public sector banks.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 0,
+      "explanation": "II states how the remit is wider."
+    },
+    {
+      "id": 74,
+      "tag": "PSB Governance - FSIB",
+      "question": "Arrange the following in chronological order, from earliest to latest:\n1. Nationalisation of six more commercial banks\n2. Nationalisation of 14 major commercial banks\n3. Replacement of the Banks Board Bureau by the FSIB\n4. Constitution of the Banks Board Bureau\nSelect the correct answer using the code given below.",
+      "options": [
+        "2 - 1 - 3 - 4",
+        "2 - 1 - 4 - 3",
+        "1 - 2 - 4 - 3",
+        "2 - 4 - 1 - 3"
+      ],
+      "correctIndex": 1,
+      "explanation": "1969, 1980, 2016 and 2022 respectively."
+    },
+    {
+      "id": 75,
+      "tag": "PSB Governance - FSIB",
+      "question": "Consider the following pairs:\n1. Chairperson of FSIB : Appointed ex-officio from the RBI\n2. Predecessor of FSIB : Banking Ombudsman\n3. Scope of FSIB recommendations : Private sector banks\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is incorrect: The Central Government appoints the Chairperson. 2 is incorrect: The predecessor was the Banks Board Bureau. 3 is incorrect: It covers public sector banks, insurers and financial institutions."
+    },
+    {
+      "id": 76,
+      "tag": "PSB Governance - FSIB",
+      "question": "Match List-I with List-II:\nList-I (Body)\nA. FSIB\nB. DICGC\nC. NABARD\nD. SIDBI\nList-II (Role)\n1. Apex institution for agriculture and rural development\n2. Recommends leadership of public sector financial institutions\n3. Principal financial institution for MSMEs\n4. Insures bank deposits\nSelect the correct code.",
+      "options": [
+        "A-2, B-1, C-4, D-3",
+        "A-2, B-4, C-3, D-1",
+        "A-4, B-2, C-1, D-3",
+        "A-2, B-4, C-1, D-3"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct matching: FSIB = Recommends leadership of public sector financial institutions; DICGC = Insures bank deposits; NABARD = Apex institution for agriculture and rural development; SIDBI = Principal financial institution for MSMEs. Each body is matched with its mandate. Other codes interchange two of these."
+    },
+    {
+      "id": 77,
+      "tag": "Digital Currency - CBDC vs UPI",
+      "question": "Statement-I: A retail digital rupee holding differs from a bank deposit accessed through UPI.\nStatement-II: The retail digital rupee pilot was launched in December 2022.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 1,
+      "explanation": "The difference arises from who owes the money (RBI versus a commercial bank), not from the launch date."
+    },
+    {
+      "id": 78,
+      "tag": "Digital Currency - CBDC vs UPI",
+      "question": "Consider the following statements:\n1. UPI is a form of currency issued by NPCI.\n2. CBDC can be designed with programmability.\n3. The digital rupee cannot be exchanged for physical cash at par.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is incorrect: UPI is a payment system, not a currency. 2 is correct: Purpose or expiry conditions can be built in. 3 is incorrect: It is convertible one-to-one."
+    },
+    {
+      "id": 79,
+      "tag": "Digital Currency - CBDC vs UPI",
+      "question": "Consider the following pairs:\n1. e₹-W : Interbank and wholesale transactions\n2. e₹-R : Retail use by the public\n3. UPI : Direct liability of the RBI\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: Wholesale CBDC. 2 is correct: Retail CBDC. 3 is incorrect: UPI moves commercial bank money."
+    },
+    {
+      "id": 80,
+      "tag": "Digital Currency - CBDC vs UPI",
+      "question": "Which of the following can be potential benefits of a Central Bank Digital Currency?\n1. Lower cost of managing physical cash\n2. Programmable payments for specific purposes\n3. Guaranteed protection of holders against inflation\nSelect the correct answer using the code given below.",
+      "options": [
+        "2 and 3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: Less printing and handling. 2 is correct: A design feature. 3 is incorrect: No currency guarantees this."
+    },
+    {
+      "id": 81,
+      "tag": "Digital Currency - CBDC vs UPI",
+      "question": "A ₹500 banknote, the digital rupee and a savings deposit are liabilities of, respectively:",
+      "options": [
+        "Government of India, NPCI, RBI",
+        "RBI, RBI, commercial bank",
+        "RBI, commercial bank, commercial bank",
+        "Commercial bank, RBI, RBI"
+      ],
+      "correctIndex": 1,
+      "explanation": "Both cash and CBDC are central bank money; deposits are bank money. A ₹500 note is an RBI liability."
+    },
+    {
+      "id": 82,
+      "tag": "Digital Currency - CBDC vs UPI",
+      "question": "Match List-I with List-II:\nList-I (Term)\nA. e₹-R\nB. e₹-W\nC. UPI\nD. Legal tender\nList-II (Meaning)\n1. Instant payment system moving bank deposits\n2. Central bank digital currency for the public\n3. Central bank digital currency for wholesale settlement\n4. Money that must be accepted in settlement of debt\nSelect the correct code.",
+      "options": [
+        "A-2, B-3, C-4, D-1",
+        "A-3, B-2, C-1, D-4",
+        "A-2, B-1, C-3, D-4",
+        "A-2, B-3, C-1, D-4"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct matching: e₹-R = Central bank digital currency for the public; e₹-W = Central bank digital currency for wholesale settlement; UPI = Instant payment system moving bank deposits; Legal tender = Money that must be accepted in settlement of debt. These separate the two forms of CBDC, a payment rail and a legal concept. Other codes interchange two of these."
+    },
+    {
+      "id": 83,
+      "tag": "Digital Currency - CBDC vs UPI",
+      "question": "Arrange the following in chronological order, from earliest to latest:\n1. Start of the retail digital rupee pilot\n2. Public launch of UPI\n3. Union Budget announcement that the RBI would issue a digital rupee\n4. Start of the wholesale digital rupee pilot\nSelect the correct answer using the code given below.",
+      "options": [
+        "2 - 3 - 1 - 4",
+        "2 - 3 - 4 - 1",
+        "2 - 4 - 3 - 1",
+        "3 - 2 - 4 - 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "UPI (2016), Budget (February 2022), wholesale pilot (November 2022), retail pilot (December 2022)."
+    },
+    {
+      "id": 84,
+      "tag": "Payment Systems - NPCI, RTGS, NEFT & Data",
+      "question": "Consider the following statements:\n1. RTGS settles transactions individually in real time.\n2. NEFT settles transactions in half-hourly batches.\n3. RTGS is unavailable on Sundays.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 1.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: Gross settlement. 2 is correct: Batch settlement. 3 is incorrect: Both RTGS and NEFT operate round the clock all year."
+    },
+    {
+      "id": 85,
+      "tag": "Payment Systems - NPCI, RTGS, NEFT & Data",
+      "question": "Statement-I: RTGS is suited to high-value transfers that need immediate finality.\nStatement-II: RTGS nets all transactions and settles them in batches.\nWhich one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "correctIndex": 2,
+      "explanation": "RTGS settles gross and in real time; batch settlement describes NEFT."
+    },
+    {
+      "id": 86,
+      "tag": "Payment Systems - NPCI, RTGS, NEFT & Data",
+      "question": "Consider the following statements:\n1. IMPS is operated by NPCI.\n2. RTGS is operated by NPCI.\n3. Aadhaar Enabled Payment System is operated by UIDAI.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: NPCI product. 2 is incorrect: RTGS is operated by the RBI. 3 is incorrect: It is an NPCI product that uses Aadhaar authentication."
+    },
+    {
+      "id": 87,
+      "tag": "Payment Systems - NPCI, RTGS, NEFT & Data",
+      "question": "With reference to RBI's 2018 directive on storage of payment system data, consider the following statements:\n1. Payment system data is to be stored in India.\n2. The System Audit Report is to be submitted to the Comptroller and Auditor General.\n3. Only public sector entities may operate payment systems.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "2 and 3 only",
+        "1 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: Core requirement. 2 is incorrect: It is submitted to the RBI. 3 is incorrect: There is no ownership requirement."
+    },
+    {
+      "id": 88,
+      "tag": "Payment Systems - NPCI, RTGS, NEFT & Data",
+      "question": "Match List-I with List-II:\nList-I (System)\nA. RTGS\nB. NEFT\nC. IMPS\nD. AePS\nList-II (Feature)\n1. Instant retail interbank transfer\n2. Aadhaar-based banking at micro-ATMs\n3. Settlement in half-hourly batches\n4. Real-time gross settlement with a ₹2 lakh minimum\nSelect the correct code.",
+      "options": [
+        "A-3, B-4, C-1, D-2",
+        "A-4, B-3, C-2, D-1",
+        "A-4, B-1, C-3, D-2",
+        "A-4, B-3, C-1, D-2"
+      ],
+      "correctIndex": 3,
+      "explanation": "Correct matching: RTGS = Real-time gross settlement with a ₹2 lakh minimum; NEFT = Settlement in half-hourly batches; IMPS = Instant retail interbank transfer; AePS = Aadhaar-based banking at micro-ATMs. These are the defining features of the four systems. Other codes interchange two of these."
+    },
+    {
+      "id": 89,
+      "tag": "Payment Systems - NPCI, RTGS, NEFT & Data",
+      "question": "Arrange the following in chronological order, from earliest to latest:\n1. Launch of IMPS\n2. Launch of the RuPay card scheme\n3. Launch of UPI 123PAY for feature phones\n4. Launch of UPI\nSelect the correct answer using the code given below.",
+      "options": [
+        "1 - 2 - 4 - 3",
+        "1 - 2 - 3 - 4",
+        "2 - 1 - 4 - 3",
+        "1 - 4 - 2 - 3"
+      ],
+      "correctIndex": 0,
+      "explanation": "2010, 2012, 2016 and 2022 respectively."
+    },
+    {
+      "id": 90,
+      "tag": "Payment Systems - NPCI, RTGS, NEFT & Data",
+      "question": "'Merchant Discount Rate' is best described as:",
+      "options": [
+        "A cashback given to a customer for paying digitally",
+        "A rebate given by the RBI to banks on card transactions",
+        "A charge paid by a merchant for accepting a digital or card payment",
+        "A discount at which a bank purchases a merchant's trade bill"
+      ],
+      "correctIndex": 2,
+      "explanation": "MDR is a processing charge on the merchant side, not a customer reward, RBI rebate or bill discount."
+    },
+    {
+      "id": 91,
+      "tag": "Payment Systems - NPCI, RTGS, NEFT & Data",
+      "question": "Consider the following pairs:\n1. UPI Lite : Small-value payments from an on-device wallet\n2. Bharat Bill Payment System : Interoperable bill payments\n3. National Financial Switch : Interbank ATM network\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 is correct: Designed for small payments. 2 is correct: BBPS. 3 is correct: Operated by NPCI."
+    },
+    {
+      "id": 92,
+      "tag": "Financial Inclusion - DPI, TReDS & FI-Index",
+      "question": "Match List-I with List-II:\nList-I (Initiative)\nA. Account Aggregator\nB. Unified Lending Interface\nC. TReDS\nD. Financial Inclusion Index\nList-II (Function)\n1. Common digital rails for frictionless credit delivery\n2. Composite measure of access, usage and quality\n3. Discounting of MSME trade receivables\n4. Consent-based sharing of financial data\nSelect the correct code.",
+      "options": [
+        "A-4, B-1, C-2, D-3",
+        "A-4, B-3, C-1, D-2",
+        "A-4, B-1, C-3, D-2",
+        "A-1, B-4, C-3, D-2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Correct matching: Account Aggregator = Consent-based sharing of financial data; Unified Lending Interface = Common digital rails for frictionless credit delivery; TReDS = Discounting of MSME trade receivables; Financial Inclusion Index = Composite measure of access, usage and quality. Each initiative has a distinct role in the credit and inclusion ecosystem. Other codes interchange two of these."
+    },
+    {
+      "id": 93,
+      "tag": "Financial Inclusion - DPI, TReDS & FI-Index",
+      "question": "In the RBI's Financial Inclusion Index, the weights of Access, Usage and Quality are, respectively:",
+      "options": [
+        "35%, 45% and 20%",
+        "35%, 20% and 45%",
+        "20%, 45% and 35%",
+        "45%, 35% and 20%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Usage has the highest weight, followed by Access and Quality."
+    },
+    {
+      "id": 94,
+      "tag": "Financial Inclusion - DPI, TReDS & FI-Index",
+      "question": "Consider the following statements:\n1. TReDS requires MSMEs to pledge immovable property to discount invoices.\n2. Account Aggregators are regulated by SEBI as credit rating agencies.\n3. The Unified Lending Interface is operated to replace UPI.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is incorrect: Discounting is collateral-free. 2 is incorrect: They are RBI-regulated NBFC-AAs. 3 is incorrect: It complements UPI; it is for credit."
+    },
+    {
+      "id": 95,
+      "tag": "Financial Inclusion - DPI, TReDS & FI-Index",
+      "question": "Consider the following pairs:\n1. Account Aggregator : Credit information scoring\n2. TReDS : Direct term lending to farmers\n3. Unified Lending Interface : Retail card network\nHow many of the pairs given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "correctIndex": 3,
+      "explanation": "1 is incorrect: It is a consent-based data conduit. 2 is incorrect: It discounts MSME receivables. 3 is incorrect: It is a lending-data and credit delivery platform."
+    },
+    {
+      "id": 96,
+      "tag": "Financial Inclusion - DPI, TReDS & FI-Index",
+      "question": "Arrange the following in chronological order, from earliest to latest:\n1. Launch of the Pradhan Mantri Jan Dhan Yojana\n2. Start of the pilot of the platform now called Unified Lending Interface\n3. Issue of RBI directions for Account Aggregators\n4. First publication of the RBI Financial Inclusion Index\nSelect the correct answer using the code given below.",
+      "options": [
+        "1 - 4 - 3 - 2",
+        "3 - 1 - 4 - 2",
+        "1 - 3 - 4 - 2",
+        "1 - 3 - 2 - 4"
+      ],
+      "correctIndex": 2,
+      "explanation": "2014, 2016, 2021 and 2023 respectively."
+    },
+    {
+      "id": 97,
+      "tag": "Credit - Priority Sector & Syndicated Lending",
+      "question": "Consider the following statements:\n1. A syndicated loan spreads credit risk among several lenders.\n2. A syndicated loan cannot be structured as a credit line.\n3. Bank loans to medium enterprises qualify under priority sector lending, subject to RBI's conditions.\nWhich one of the following conclusions based on the above statements is correct?",
+      "options": [
+        "All the three statements are correct.",
+        "There are two correct statements, that include statement 3.",
+        "There is only one correct statement.",
+        "There is no correct statement."
+      ],
+      "correctIndex": 1,
+      "explanation": "1 is correct: Shared exposure. 2 is incorrect: It can be a term loan or a revolving facility. 3 is correct: MSMEs, including medium enterprises, qualify."
+    },
+    {
+      "id": 98,
+      "tag": "Credit - Priority Sector & Syndicated Lending",
+      "question": "With reference to priority sector lending, consider the following statements:\n1. Banks can buy Priority Sector Lending Certificates to meet targets.\n2. Shortfalls may be deposited in funds such as the Rural Infrastructure Development Fund.\n3. Buying a PSL certificate transfers the underlying loan risk to the buyer.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 is correct: PSLCs allow this. 2 is correct: RIDF takes shortfall deposits. 3 is incorrect: PSLCs do not transfer risk or loan assets."
+    },
+    {
+      "id": 99,
+      "tag": "Credit - Priority Sector & Syndicated Lending",
+      "question": "Match List-I with List-II:\nList-I (Term)\nA. Syndicated loan\nB. PSLC\nC. RIDF\nD. Revolving credit line\nList-II (Meaning)\n1. Tradable certificate to meet priority sector targets\n2. One borrower funded by a group of lenders\n3. Fund that receives priority sector shortfall deposits\n4. Facility that can be drawn, repaid and drawn again\nSelect the correct code.",
+      "options": [
+        "A-1, B-2, C-3, D-4",
+        "A-2, B-1, C-4, D-3",
+        "A-2, B-1, C-3, D-4",
+        "A-2, B-3, C-1, D-4"
+      ],
+      "correctIndex": 2,
+      "explanation": "Correct matching: Syndicated loan = One borrower funded by a group of lenders; PSLC = Tradable certificate to meet priority sector targets; RIDF = Fund that receives priority sector shortfall deposits; Revolving credit line = Facility that can be drawn, repaid and drawn again. These are core credit concepts. Other codes interchange two of these."
+    },
+    {
+      "id": 100,
+      "tag": "Credit - Priority Sector & Syndicated Lending",
+      "question": "A bank exceeds its priority sector target and wants to earn a fee on the surplus without transferring the loans or their risk. Which instrument serves this purpose?",
+      "options": [
+        "Priority Sector Lending Certificate",
+        "Inter-bank Participation Certificate with risk sharing",
+        "Securitised pass-through certificate",
+        "Certificate of Deposit"
+      ],
+      "correctIndex": 0,
+      "explanation": "PSLCs trade only the target achievement. The alternatives involve transferring assets or risk, or raising deposits."
+    }
+  ]
+}
