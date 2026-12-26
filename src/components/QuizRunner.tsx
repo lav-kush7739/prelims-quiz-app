@@ -194,6 +194,14 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
             <h1 className="mt-1 text-lg font-bold text-zinc-100">{quiz.title}</h1>
           </div>
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={requestSubmit}
+              disabled={submitting}
+              className="flex items-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Send size={16} /> Submit quiz
+            </button>
             <div className="hidden rounded-lg border border-line bg-surface px-3 py-2 text-sm font-semibold text-zinc-300 sm:block">
               Answered: {answeredCount} / {quiz.questions.length}
             </div>
