@@ -315,7 +315,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
       <ConfirmationModal
         open={showExitConfirmation}
         title="Exit quiz?"
-        message="Your answers will be lost if you exit now."
+        message="Your answers won't be saved if you exit now. Submit the quiz to save your attempt."
         cancelLabel="Continue quiz"
         confirmLabel="Exit quiz"
         onCancel={() => setShowExitConfirmation(false)}
