@@ -24,7 +24,7 @@ export function formatSeconds(seconds: number) {
 export function QuizSetup({ quizzes, userId, onRefresh, onStart }: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [selected, setSelected] = useState<{ quiz: QuizData; id: string | null } | null>(null)
-  const [timer, setTimer] = useState(600)
+  const [timerMinutes, setTimerMinutes] = useState('10')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
@@ -93,7 +93,9 @@ export function QuizSetup({ quizzes, userId, onRefresh, onStart }: Props) {
     onRefresh()
   }
 
-  const timerValid = Number.isInteger(timer) && timer >= 10
+  const parsedTimerMinutes = Number(timerMinutes)
+  const timerSeconds = parsedTimerMinutes * 60
+  const timerValid = timerMinutes.trim() !== '' && Number.isSafeInteger(timerSeconds) && parsedTimerMinutes >= 1
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-8 lg:px-8">
@@ -137,23 +139,23 @@ export function QuizSetup({ quizzes, userId, onRefresh, onStart }: Props) {
             <Clock3 size={20} className="text-brand" /> Quiz setup
           </h2>
           <label className="mt-5 block text-sm font-bold text-zinc-300">
-            Quiz Timer (in seconds)
+            Quiz Timer (in minutes)
             <input
               type="number"
-              min={10}
+              min={1}
               step={1}
-              value={timer}
-              onChange={(event) => setTimer(Number(event.target.value))}
+              value={timerMinutes}
+              onChange={(event) => setTimerMinutes(event.target.value)}
               className="mt-2 w-full rounded-xl border border-interactive bg-[#171A2C] px-4 py-3 text-zinc-100 [color-scheme:dark] outline-none focus:border-brand focus:ring-4 focus:ring-brand/10"
             />
           </label>
           <p className={`mt-2 text-sm ${timerValid ? 'text-muted' : 'text-red-400'}`}>
-            {timerValid ? `= ${formatSeconds(timer)}` : 'Enter a positive whole number of at least 10 seconds.'}
+            {timerValid ? `= ${formatSeconds(timerSeconds)}` : 'Enter a positive whole number of at least 1 minute.'}
           </p>
           <button
             type="button"
             disabled={!selected || !timerValid}
-            onClick={() => selected && onStart(selected.quiz, selected.id, timer)}
+            onClick={() => selected && onStart(selected.quiz, selected.id, timerSeconds)}
             className="mt-8 w-full rounded-xl bg-brand px-5 py-3 font-bold text-zinc-950 transition hover:bg-[#F0B64C] disabled:cursor-not-allowed disabled:opacity-40"
           >
             Start quiz
