@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import type { QuizAttempt, QuizData, QuizQuestion } from '../types'
+import { bookmarkKey, loadBookmarks, removeBookmark, saveBookmarks, toBookmarkInput, updateBookmarkMetadata } from '../lib/bookmarks'
+import type { BookmarkedQuestion, MasteryStatus, QuizAttempt, QuizData, QuizQuestion } from '../types'
 import { openGemini } from '../utils/geminiLink'
 import { validateQuizJson } from '../utils/jsonValidator'
 import { QuizResultFilters, type ResultFilter } from './QuizResultFilters'
@@ -10,6 +11,8 @@ interface Props {
   attempt: QuizAttempt
   quiz: QuizData
   autoSubmitted: boolean
+  userId: string
+  practiceBookmarks?: BookmarkedQuestion[]
   onBack: () => void
 }
 
@@ -42,9 +45,23 @@ function getValidSelectedAnswer(
   return selected
 }
 
-export function QuizResults({ attempt, quiz, autoSubmitted, onBack }: Props) {
+export function QuizResults({ attempt, quiz, autoSubmitted, userId, practiceBookmarks, onBack }: Props) {
   const [filter, setFilter] = useState<ResultFilter>('all')
   const [tagFilter, setTagFilter] = useState<string | null>(null)
+  const [bookmarks, setBookmarks] = useState<BookmarkedQuestion[]>([])
+  const [bookmarkError, setBookmarkError] = useState('')
+  const pendingBookmarksRef = useRef(new Set<string>())
+  const [pendingBookmarks, setPendingBookmarks] = useState<Set<string>>(new Set())
+
+  useEffect(() => {
+    let active = true
+    void loadBookmarks(userId).then((rows) => {
+      if (active) setBookmarks(rows)
+    }).catch((error: unknown) => {
+      if (active) setBookmarkError(error instanceof Error ? error.message : 'Bookmarks could not be loaded.')
+    })
+    return () => { active = false }
+  }, [userId])
 
   const quizValidation = useMemo(() => {
     try {
@@ -134,6 +151,60 @@ export function QuizResults({ attempt, quiz, autoSubmitted, onBack }: Props) {
     }
   }
 
+  function getBookmark(question: QuizQuestion) {
+    const key = bookmarkKey(question)
+    return bookmarks.find((bookmark) => bookmarkKey(bookmark.question_data) === key)
+  }
+
+  async function toggleBookmark(question: QuizQuestion, index: number) {
+    const key = bookmarkKey(question)
+    if (pendingBookmarksRef.current.has(key)) return
+
+    pendingBookmarksRef.current.add(key)
+    setPendingBookmarks(new Set(pendingBookmarksRef.current))
+    const existing = getBookmark(question)
+    try {
+      if (existing) {
+        await removeBookmark(userId, existing.id)
+        setBookmarks((current) => current.filter((bookmark) => bookmark.id !== existing.id))
+      } else {
+        const selected = getValidSelectedAnswer(attempt.user_answers, index, question.options.length)
+        const correct = selected === undefined ? null : selected === question.correctIndex
+        const practiceBookmark = practiceBookmarks?.[index]
+        await saveBookmarks(userId, [{
+          ...toBookmarkInput(
+            question,
+            practiceBookmark?.source_quiz_id ?? (attempt.quiz_id === 'local' ? null : attempt.quiz_id),
+            practiceBookmark?.source_quiz_title ?? quiz.title,
+          ),
+          last_answered_correctly: correct,
+          incorrect_count: correct === false ? 1 : 0,
+        }])
+        setBookmarks(await loadBookmarks(userId))
+      }
+      setBookmarkError('')
+    } catch (error) {
+      setBookmarkError(error instanceof Error ? error.message : 'Bookmark could not be updated.')
+    } finally {
+      pendingBookmarksRef.current.delete(key)
+      setPendingBookmarks(new Set(pendingBookmarksRef.current))
+    }
+  }
+
+  async function setMastery(question: QuizQuestion, status: MasteryStatus) {
+    const bookmark = getBookmark(question)
+    if (!bookmark) return
+    try {
+      await updateBookmarkMetadata(userId, bookmark.id, { mastery_status: status })
+      setBookmarks((current) => current.map((row) => row.id === bookmark.id
+        ? { ...row, mastery_status: status }
+        : row))
+      setBookmarkError('')
+    } catch (error) {
+      setBookmarkError(error instanceof Error ? error.message : 'Mastery status could not be updated.')
+    }
+  }
+
   return (
     <main className="min-h-screen bg-canvas">
       <div className="mx-auto max-w-[820px] px-5 py-8 lg:px-8">
@@ -155,6 +226,18 @@ export function QuizResults({ attempt, quiz, autoSubmitted, onBack }: Props) {
             <p className="font-bold">This attempt could not be saved to history.</p>
             <p className="mt-1">{attempt.save_error}</p>
           </div>
+        )}
+
+        {attempt.bookmark_save_error && (
+          <div role="alert" className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+            <p className="font-bold">Bookmarks from this session could not be saved.</p>
+            <p className="mt-1">{attempt.bookmark_save_error}</p>
+          </div>
+        )}
+        {bookmarkError && (
+          <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-100">
+            Bookmark update failed: {bookmarkError}
+          </p>
         )}
 
         {(scoreMismatch || invalidSavedSummary || snapshotUnavailable || quizValidation.error) && (
@@ -252,6 +335,11 @@ export function QuizResults({ attempt, quiz, autoSubmitted, onBack }: Props) {
                     selected={selected}
                     status={status}
                     onExplain={(item) => void explain(item)}
+                    bookmarked={Boolean(getBookmark(question))}
+                    bookmarkPending={pendingBookmarks.has(bookmarkKey(question))}
+                    onToggleBookmark={() => void toggleBookmark(question, index)}
+                    masteryStatus={practiceBookmarks ? getBookmark(question)?.mastery_status : undefined}
+                    onMasteryChange={practiceBookmarks ? (masteryStatus) => void setMastery(question, masteryStatus) : undefined}
                   />
                 ))}
               </div>

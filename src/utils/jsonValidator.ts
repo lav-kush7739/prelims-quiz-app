@@ -13,6 +13,11 @@ export function validateQuizJson(value: unknown): QuizData {
     throw new Error('The "questions" field must be a non-empty array.')
   }
 
+  const defaultSubject =
+    typeof root.subject === 'string' && root.subject.trim()
+      ? root.subject.trim()
+      : 'Uncategorized'
+
   const questions = root.questions.map((raw, index): QuizQuestion => {
     if (!raw || typeof raw !== 'object') {
       throw new Error(`Question ${index + 1} must be an object.`)
@@ -38,14 +43,19 @@ export function validateQuizJson(value: unknown): QuizData {
       throw new Error(`Question ${index + 1} has an invalid "correctIndex".`)
     }
 
-    const tagCandidates = [item.tag, item.topic, item.microTheme]
-    const tag = tagCandidates.find(
+    const themeCandidates = [item.theme, item.microTheme, item.topic, item.tag]
+    const theme = themeCandidates.find(
       (candidate): candidate is string => typeof candidate === 'string' && candidate.trim().length > 0,
     )?.trim()
+    const subject = typeof item.subject === 'string' && item.subject.trim()
+      ? item.subject.trim()
+      : defaultSubject
 
     return {
       id: typeof item.id === 'number' || typeof item.id === 'string' ? item.id : index + 1,
-      tag,
+      subject,
+      theme,
+      tag: theme,
       question: item.question.trim(),
       options: item.options as string[],
       correctIndex: item.correctIndex,
@@ -58,6 +68,7 @@ export function validateQuizJson(value: unknown): QuizData {
 
   return {
     title: root.title.trim(),
+    subject: defaultSubject,
     description:
       typeof root.description === 'string' && root.description.trim()
         ? root.description.trim()
@@ -68,10 +79,12 @@ export function validateQuizJson(value: unknown): QuizData {
 
 export const sampleQuiz: QuizData = {
   title: 'Indian Polity - Constitutional Amendments',
+  subject: 'Indian Polity',
   description: 'A quick sample quiz for Indian Constitution basics.',
   questions: [
     {
       id: 1,
+      subject: 'Indian Polity',
       tag: 'Constitutional Amendments',
       question: 'Which Article of the Indian Constitution deals with constitutional amendments?',
       options: ['Article 13', 'Article 32', 'Article 368', 'Article 356'],

@@ -1,5 +1,5 @@
-import { Check, CircleHelp, ExternalLink, X } from 'lucide-react'
-import type { QuizQuestion } from '../types'
+import { Bookmark, Check, CircleHelp, ExternalLink, X } from 'lucide-react'
+import type { MasteryStatus, QuizQuestion } from '../types'
 
 type Status = 'correct' | 'incorrect' | 'unattempted'
 
@@ -9,6 +9,11 @@ interface Props {
   selected?: number
   status: Status
   onExplain: (question: QuizQuestion) => void
+  bookmarked: boolean
+  bookmarkPending?: boolean
+  onToggleBookmark: () => void
+  masteryStatus?: MasteryStatus
+  onMasteryChange?: (status: MasteryStatus) => void
 }
 
 export function QuizResultQuestionCard({
@@ -17,6 +22,11 @@ export function QuizResultQuestionCard({
   selected,
   status,
   onExplain,
+  bookmarked,
+  bookmarkPending = false,
+  onToggleBookmark,
+  masteryStatus,
+  onMasteryChange,
 }: Props) {
   return (
     <article className="rounded-xl border border-line bg-ink p-5 shadow-card md:p-6">
@@ -30,9 +40,16 @@ export function QuizResultQuestionCard({
           )}
           {question.question}
         </h2>
-        {status === 'correct' && <Check className="shrink-0 text-emerald-600" />}
-        {status === 'incorrect' && <X className="shrink-0 text-red-600" />}
-        {status === 'unattempted' && <CircleHelp className="shrink-0 text-amber-500" />}
+        <div className="flex shrink-0 items-center gap-2">
+          <button type="button" onClick={onToggleBookmark} aria-pressed={bookmarked} disabled={bookmarkPending}
+            aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark question'}
+            className={`rounded-lg border p-2 ${bookmarked ? 'border-brand bg-brand/10 text-brand' : 'border-line text-muted hover:text-brand'}`}>
+            <Bookmark size={18} fill={bookmarked ? 'currentColor' : 'none'} />
+          </button>
+          {status === 'correct' && <Check className="text-emerald-600" />}
+          {status === 'incorrect' && <X className="text-red-600" />}
+          {status === 'unattempted' && <CircleHelp className="text-amber-500" />}
+        </div>
       </div>
       <div className="mt-4 grid gap-2">
         {question.options.map((option, optionIndex) => {
@@ -59,6 +76,14 @@ export function QuizResultQuestionCard({
         })}
       </div>
       <div className="mt-5 rounded-xl border border-line bg-surface p-4">
+        {masteryStatus && onMasteryChange && (
+          <label className="mb-3 block text-xs font-bold text-muted">Mastery
+            <select value={masteryStatus} onChange={(event) => onMasteryChange(event.target.value as MasteryStatus)}
+              className="ml-2 rounded-md border border-line bg-ink px-2 py-1 text-zinc-100">
+              <option value="saved">Saved</option><option value="reviewed">Reviewed</option><option value="mastered">Mastered</option>
+            </select>
+          </label>
+        )}
         <p className="text-sm font-bold text-zinc-100">Explanation</p>
         <p className="mt-2 text-sm leading-6 text-muted">{question.explanation}</p>
         <button

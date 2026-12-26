@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react'
-import { BrainCircuit, LogOut, Plus, History } from 'lucide-react'
+import { Bookmark, BrainCircuit, LogOut, Plus, History } from 'lucide-react'
 import { AuthForm } from './components/AuthForm'
+import { BookmarksPage } from './components/BookmarksPage'
 import { QuizSetup } from './components/QuizSetup'
 import { QuizRunner } from './components/QuizRunner'
 import { QuizResults } from './components/QuizResults'
 import { PastQuizzes } from './components/PastQuizzes'
 import { ConfirmationModal } from './components/ConfirmationModal'
 import { isLocalAuthBypass, supabase } from './lib/supabase'
-import type { QuizAttempt, QuizData, SavedQuiz } from './types'
+import type { BookmarkedQuestion, QuizAttempt, QuizData, SavedQuiz } from './types'
 
 type Screen =
   | { name: 'setup' }
   | { name: 'past' }
-  | { name: 'runner'; quiz: QuizData; quizId: string | null; timer: number }
-  | { name: 'results'; attempt: QuizAttempt; quiz: QuizData; autoSubmitted: boolean }
+  | { name: 'bookmarks' }
+  | { name: 'runner'; quiz: QuizData; quizId: string | null; timer: number; practiceBookmarks?: BookmarkedQuestion[] }
+  | { name: 'results'; attempt: QuizAttempt; quiz: QuizData; autoSubmitted: boolean; practiceBookmarks?: BookmarkedQuestion[] }
 
 export default function App() {
   const [sessionUser, setSessionUser] = useState<{ id: string; email?: string } | null>(
@@ -65,6 +67,18 @@ export default function App() {
     setScreen({ name: 'runner', quiz, quizId, timer })
   }
 
+  function startBookmarkPractice(bookmarks: BookmarkedQuestion[], timer: number) {
+    const subjects = [...new Set(bookmarks.map((bookmark) => bookmark.subject))]
+    const title = `Bookmark Practice — ${subjects.length === 1 ? subjects[0] : 'Filtered Questions'}`
+    setScreen({
+      name: 'runner',
+      quiz: { title, subject: subjects.length === 1 ? subjects[0] : undefined, questions: bookmarks.map((row) => row.question_data) },
+      quizId: null,
+      timer,
+      practiceBookmarks: bookmarks,
+    })
+  }
+
   if (screen.name === 'runner') {
     return (
       <QuizRunner
@@ -72,8 +86,9 @@ export default function App() {
         quizId={screen.quizId}
         userId={sessionUser.id}
         timerLimit={screen.timer}
+        practiceBookmarks={screen.practiceBookmarks}
         onFinished={(attempt, quiz, autoSubmitted) =>
-          setScreen({ name: 'results', attempt, quiz, autoSubmitted })
+          setScreen({ name: 'results', attempt, quiz, autoSubmitted, practiceBookmarks: screen.practiceBookmarks })
         }
         onExit={() => setScreen({ name: 'setup' })}
       />
@@ -87,6 +102,8 @@ export default function App() {
         attempt={screen.attempt}
         quiz={screen.quiz}
         autoSubmitted={screen.autoSubmitted}
+        userId={sessionUser.id}
+        practiceBookmarks={screen.practiceBookmarks}
         onBack={() => setScreen({ name: 'past' })}
       />
     )
@@ -115,6 +132,13 @@ export default function App() {
             >
               <History size={17} /> <span className="hidden md:inline">Past quizzes</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setScreen({ name: 'bookmarks' })}
+              className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold ${screen.name === 'bookmarks' ? 'bg-brand/10 text-brand' : 'text-muted hover:text-zinc-100'}`}
+            >
+              <Bookmark size={17} /> <span className="hidden md:inline">Bookmarks</span>
+            </button>
             {!isLocalAuthBypass && (
               <button type="button" onClick={() => setShowLogoutConfirmation(true)} className="ml-1 flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-bold text-muted hover:border-interactive hover:text-zinc-100">
                 <LogOut size={17} /> <span className="hidden lg:inline">{sessionUser.email}</span>
@@ -126,7 +150,7 @@ export default function App() {
 
       {screen.name === 'setup' ? (
         <QuizSetup quizzes={quizzes} userId={sessionUser.id} onRefresh={() => void loadQuizzes()} onStart={startQuiz} />
-      ) : (
+      ) : screen.name === 'past' ? (
         <PastQuizzes
           quizzes={quizzes}
           onRefresh={() => void loadQuizzes()}
@@ -135,6 +159,8 @@ export default function App() {
             if (attempt.quiz_data) setScreen({ name: 'results', attempt, quiz: attempt.quiz_data, autoSubmitted: attempt.auto_submitted })
           }}
         />
+      ) : (
+        <BookmarksPage userId={sessionUser.id} onPractice={startBookmarkPractice} />
       )}
 
       <ConfirmationModal

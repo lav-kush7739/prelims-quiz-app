@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowUp, ChevronLeft, ChevronRight, Clock3, Send } from 'lucide-react'
+import { ArrowUp, Bookmark, ChevronLeft, ChevronRight, Clock3, Send } from 'lucide-react'
 import { ConfirmationModal } from './ConfirmationModal'
 import { supabase } from '../lib/supabase'
-import type { QuizAttempt, QuizData } from '../types'
+import { bookmarkKey, loadBookmarks, saveBookmarks, toBookmarkInput } from '../lib/bookmarks'
+import type { BookmarkedQuestion, QuizAttempt, QuizData } from '../types'
 
 interface Props {
   quiz: QuizData
   quizId: string | null
   userId: string
   timerLimit: number
+  practiceBookmarks?: BookmarkedQuestion[]
   onFinished: (attempt: QuizAttempt, quiz: QuizData, autoSubmitted: boolean) => void
   onExit: () => void
 }
@@ -22,7 +24,7 @@ function formatClock(seconds: number) {
     : `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
 }
 
-export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExit }: Props) {
+export function QuizRunner({ quiz, quizId, userId, timerLimit, practiceBookmarks, onFinished, onExit }: Props) {
   const [remaining, setRemaining] = useState(timerLimit)
   const [page, setPage] = useState(0)
   const [answers, setAnswers] = useState<Record<string, number>>({})
@@ -30,11 +32,15 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
   const [showSubmit, setShowSubmit] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [bookmarkedIndexes, setBookmarkedIndexes] = useState<Set<number>>(
+    () => new Set(practiceBookmarks?.map((_, index) => index) ?? []),
+  )
   const submittedRef = useRef(false)
   const answersRef = useRef<Record<string, number>>({})
   const startedAtMonotonic = useRef<number | null>(null)
   const deadlineMonotonic = useRef<number | null>(null)
   const mountedRef = useRef(true)
+  const bookmarkedRef = useRef(bookmarkedIndexes)
   const pageSize = 10
   const pageCount = Math.ceil(quiz.questions.length / pageSize)
   const start = page * pageSize
@@ -46,10 +52,8 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
     submittedRef.current = true
     setSubmitting(true)
     const submittedAt = performance.now()
-    const elapsed = Math.min(
-      timerLimit,
-      Math.max(0, Math.round((submittedAt - (startedAtMonotonic.current ?? submittedAt)) / 1000)),
-    )
+    const rawElapsed = Math.max(0, Math.round((submittedAt - (startedAtMonotonic.current ?? submittedAt)) / 1000))
+    const elapsed = timerLimit > 0 ? Math.min(timerLimit, rawElapsed) : rawElapsed
     const submittedAnswers = answersRef.current
     let score = 0
     quiz.questions.forEach((question, index) => {
@@ -57,12 +61,14 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
     })
 
     let savedId: string | null = null
-    let saveError = !supabase
+    let saveError = practiceBookmarks
+      ? undefined
+      : !supabase
       ? 'This attempt was not saved because Supabase is unavailable.'
       : !quizId
         ? 'This quiz is not saved to the library, so this attempt cannot be saved to history.'
         : undefined
-    if (supabase && quizId) {
+    if (!practiceBookmarks && supabase && quizId) {
       try {
         const { data, error } = await supabase
           .from('quiz_attempts')
@@ -88,6 +94,37 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
       }
     }
 
+    let bookmarkSaveError: string | undefined
+    try {
+      if (practiceBookmarks) {
+        await saveBookmarks(userId, practiceBookmarks.map((bookmark, index) => {
+          const selected = submittedAnswers[String(index)]
+          const correct = selected === undefined ? null : selected === bookmark.question_data.correctIndex
+          return {
+            ...toBookmarkInput(bookmark.question_data, bookmark.source_quiz_id, bookmark.source_quiz_title),
+            mastery_status: bookmark.mastery_status,
+            last_answered_correctly: correct,
+            incorrect_count: correct === false ? 1 : 0,
+            last_practiced_at: new Date().toISOString(),
+          }
+        }))
+      } else {
+        const selectedIndexes = [...bookmarkedRef.current]
+        await saveBookmarks(userId, selectedIndexes.map((index) => {
+          const question = quiz.questions[index]
+          const selected = submittedAnswers[String(index)]
+          const correct = selected === undefined ? null : selected === question.correctIndex
+          return {
+            ...toBookmarkInput(question, quizId, quiz.title),
+            last_answered_correctly: correct,
+            incorrect_count: correct === false ? 1 : 0,
+          }
+        }))
+      }
+    } catch (error) {
+      bookmarkSaveError = error instanceof Error ? error.message : 'Bookmarks could not be saved.'
+    }
+
     if (mountedRef.current) {
       onFinished(
         {
@@ -103,12 +140,13 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
           quiz_title: quiz.title,
           quiz_data: quiz,
           save_error: saveError,
+          bookmark_save_error: bookmarkSaveError,
         },
         quiz,
         autoSubmitted,
       )
     }
-  }, [onFinished, quiz, quizId, timerLimit, userId])
+  }, [onFinished, practiceBookmarks, quiz, quizId, timerLimit, userId])
 
   useEffect(() => {
     mountedRef.current = true
@@ -125,7 +163,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
       )
       setRemaining(remainingSeconds)
 
-      if (remainingSeconds === 0) {
+      if (timerLimit > 0 && remainingSeconds === 0) {
         window.clearInterval(interval)
         void submitAttempt(true)
       }
@@ -135,6 +173,34 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
       window.clearInterval(interval)
     }
   }, [submitAttempt, timerLimit])
+
+  useEffect(() => {
+    bookmarkedRef.current = bookmarkedIndexes
+  }, [bookmarkedIndexes])
+
+  useEffect(() => {
+    if (practiceBookmarks || !quizId) return
+    let active = true
+    void loadBookmarks(userId).then((bookmarks) => {
+      if (!active) return
+      const saved = new Set<number>()
+      quiz.questions.forEach((question, index) => {
+        const key = bookmarkKey(question)
+        const prompt = question.question.trim().toLocaleLowerCase()
+        if (bookmarks.some((bookmark) =>
+          (bookmark.source_quiz_id === quizId && bookmark.source_question_id === String(question.id))
+          || bookmark.question_data.question.trim().toLocaleLowerCase() === prompt
+          || bookmarkKey(bookmark.question_data) === key,
+        )) {
+          saved.add(index)
+        }
+      })
+      setBookmarkedIndexes(saved)
+    }).catch((error: unknown) => {
+      console.error('Existing bookmarks could not be loaded.', error)
+    })
+    return () => { active = false }
+  }, [practiceBookmarks, quiz.questions, quizId, userId])
 
   useEffect(() => {
     function updateScrollButton() {
@@ -175,12 +241,12 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
   return (
     <main className="min-h-screen bg-canvas">
       <header className="sticky top-0 z-20 border-b border-line bg-ink/95 backdrop-blur">
-        <div className="h-[3px] w-full bg-line">
+        {timerLimit > 0 && <div className="h-[3px] w-full bg-line">
           <div
             className="h-full bg-brand transition-[width] duration-300"
             style={{ width: `${quiz.questions.length ? ((answeredCount / quiz.questions.length) * 100) : 0}%` }}
           />
-        </div>
+        </div>}
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 lg:px-8">
           <div>
             <button
@@ -211,7 +277,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
               }`}
             >
               <Clock3 size={18} />
-              {formatClock(remaining)}
+              {timerLimit > 0 ? formatClock(remaining) : 'Untimed'}
             </div>
           </div>
         </div>
@@ -244,9 +310,24 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
             const questionIndex = start + visibleIndex
             return (
               <section key={String(questionIndex)} className="rounded-xl border border-line bg-ink p-5 shadow-card md:p-6">
-                <h2 className="whitespace-pre-wrap text-base font-semibold leading-[1.6] text-zinc-100 md:text-[17px]">
-                  <span className="mr-2 text-brand">Q{questionIndex + 1}.</span>{question.question}
-                </h2>
+                <div className="flex items-start justify-between gap-3">
+                  <h2 className="whitespace-pre-wrap text-base font-semibold leading-[1.6] text-zinc-100 md:text-[17px]">
+                    <span className="mr-2 text-brand">Q{questionIndex + 1}.</span>{question.question}
+                  </h2>
+                  {!practiceBookmarks && <button type="button"
+                    aria-label={bookmarkedIndexes.has(questionIndex) ? 'Remove bookmark' : 'Bookmark question'}
+                    aria-pressed={bookmarkedIndexes.has(questionIndex)}
+                    onClick={() => setBookmarkedIndexes((current) => {
+                      const next = new Set(current)
+                      if (next.has(questionIndex)) next.delete(questionIndex)
+                      else next.add(questionIndex)
+                      bookmarkedRef.current = next
+                      return next
+                    })}
+                    className={`shrink-0 rounded-lg border p-2 ${bookmarkedIndexes.has(questionIndex) ? 'border-brand bg-brand/10 text-brand' : 'border-line text-muted hover:text-brand'}`}>
+                    <Bookmark size={18} fill={bookmarkedIndexes.has(questionIndex) ? 'currentColor' : 'none'} />
+                  </button>}
+                </div>
                 <div className="mt-4 grid gap-2">
                   {question.options.map((option, optionIndex) => (
                     <label
@@ -323,7 +404,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, onFinished, onExi
       <ConfirmationModal
         open={showExitConfirmation}
         title="Exit quiz?"
-        message="Your answers won't be saved if you exit now. Submit the quiz to save your attempt."
+        message="Your unsaved answers and bookmarks from this session will be discarded if you exit now. Submit the quiz to save them."
         cancelLabel="Continue quiz"
         confirmLabel="Exit quiz"
         onCancel={() => setShowExitConfirmation(false)}
