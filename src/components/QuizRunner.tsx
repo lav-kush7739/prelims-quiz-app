@@ -72,7 +72,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, practiceBookmarks
       try {
         const { data, error } = await supabase
           .from('quiz_attempts')
-          .insert({
+          .upsert({
             user_id: userId,
             quiz_id: quizId,
             score,
@@ -82,7 +82,8 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, practiceBookmarks
             user_answers: submittedAnswers,
             quiz_data: quiz,
             auto_submitted: autoSubmitted,
-          })
+            completed_at: new Date().toISOString(),
+          }, { onConflict: 'user_id,quiz_id' })
           .select()
           .single()
         if (error) throw error

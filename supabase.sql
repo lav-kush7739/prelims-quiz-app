@@ -19,7 +19,8 @@ create table public.quiz_attempts (
   user_answers jsonb not null,
   quiz_data jsonb,
   auto_submitted boolean default false,
-  completed_at timestamp with time zone default timezone('utc'::text, now()) not null
+  completed_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  constraint quiz_attempts_user_quiz_unique unique (user_id, quiz_id)
 );
 
 create table public.bookmarked_questions (
@@ -92,6 +93,37 @@ $$;
 -- Existing attempts can keep using the current quiz as a fallback.
 alter table public.quiz_attempts
   add column if not exists quiz_data jsonb;
+
+begin;
+
+delete from public.quiz_attempts a
+using (
+  select
+    id,
+    row_number() over (
+      partition by user_id, quiz_id
+      order by completed_at desc, id desc
+    ) as rn
+  from public.quiz_attempts
+) ranked
+where a.id = ranked.id
+  and ranked.rn > 1;
+
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_constraint
+    where conname = 'quiz_attempts_user_quiz_unique'
+      and conrelid = 'public.quiz_attempts'::regclass
+  ) then
+    alter table public.quiz_attempts
+      add constraint quiz_attempts_user_quiz_unique unique (user_id, quiz_id);
+  end if;
+end;
+$$;
+
+commit;
 
 alter table public.quizzes enable row level security;
 alter table public.quiz_attempts enable row level security;
