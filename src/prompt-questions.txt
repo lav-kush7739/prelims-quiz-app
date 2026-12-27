@@ -1,5 +1,6 @@
 Act as an expert UPSC Civil Services Examination (CSE) Prelims question setter. Generate [NUMBER OF QUESTIONS] high-yield, exam-grade Multiple Choice Questions (MCQs) on the topic: "[SUBJECT / TOPIC]" (focus/source: [DIFFICULTY / SOURCE MATERIAL, e.g., NCERT + Laxmikanth + 2025–2026 Current Affairs]).
 
+- **Wildcard Enforcement:** In every batch of 10 MCQs, include **1 Wildcard MCQ** from `CC-FMI-WILD` (at a random position in the batch, not always Q10). Do NOT label it as a wildcard in the question text—only in the JSON metadata (`"is_wildcard": true`).
 ### 1. Strict Output Format (JSON Only)
 Return ONLY valid, raw JSON with no markdown commentary, greetings, or trailing text outside the JSON object. Follow this exact schema:
 
