@@ -7,7 +7,7 @@ import type { QuizAttempt, SavedQuiz } from '../types'
 interface Props {
   quizzes: SavedQuiz[]
   onRefresh: () => void
-  onStartQuiz: (quiz: SavedQuiz, timerSeconds: number) => void
+  onStartQuiz: (quiz: SavedQuiz, timerSeconds: number, initialAnswers: Record<string, number>) => void
   onReview: (attempt: QuizAttempt) => void
 }
 
@@ -147,7 +147,7 @@ export function PastQuizzes({ quizzes, onRefresh, onStartQuiz, onReview }: Props
                           setRetakeTimerMinutes(String(attempt.timer_limit_seconds / 60))
                           setQuizToRetake(quiz)
                         } else {
-                          onStartQuiz(quiz, 600)
+                          onStartQuiz(quiz, 600, {})
                         }
                       }}
                       disabled={loading || Boolean(attemptLoadError)}
@@ -175,7 +175,9 @@ export function PastQuizzes({ quizzes, onRefresh, onStartQuiz, onReview }: Props
         confirmDisabled={!retakeTimerValid}
         onCancel={() => setQuizToRetake(null)}
         onConfirm={() => {
-          if (quizToRetake) onStartQuiz(quizToRetake, retakeTimerSeconds)
+          if (quizToRetake) {
+            onStartQuiz(quizToRetake, retakeTimerSeconds, attempts.get(quizToRetake.id)?.user_answers ?? {})
+          }
           setQuizToRetake(null)
         }}
       >

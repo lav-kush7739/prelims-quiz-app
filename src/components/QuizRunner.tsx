@@ -10,6 +10,7 @@ interface Props {
   quizId: string | null
   userId: string
   timerLimit: number
+  initialAnswers: Record<string, number>
   practiceBookmarks?: BookmarkedQuestion[]
   onFinished: (attempt: QuizAttempt, quiz: QuizData, autoSubmitted: boolean) => void
   onExit: () => void
@@ -24,10 +25,21 @@ function formatClock(seconds: number) {
     : `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
 }
 
-export function QuizRunner({ quiz, quizId, userId, timerLimit, practiceBookmarks, onFinished, onExit }: Props) {
+function getValidInitialAnswers(questions: QuizData['questions'], initialAnswers: Record<string, number>) {
+  const answers: Record<string, number> = {}
+  questions.forEach((question, index) => {
+    const answer = initialAnswers[String(index)]
+    if (Number.isInteger(answer) && answer >= 0 && answer < question.options.length) {
+      answers[String(index)] = answer
+    }
+  })
+  return answers
+}
+
+export function QuizRunner({ quiz, quizId, userId, timerLimit, initialAnswers, practiceBookmarks, onFinished, onExit }: Props) {
   const [remaining, setRemaining] = useState(timerLimit)
   const [page, setPage] = useState(0)
-  const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [answers, setAnswers] = useState(() => getValidInitialAnswers(quiz.questions, initialAnswers))
   const [showExitConfirmation, setShowExitConfirmation] = useState(false)
   const [showSubmit, setShowSubmit] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
@@ -36,7 +48,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, practiceBookmarks
     () => new Set(practiceBookmarks?.map((_, index) => index) ?? []),
   )
   const submittedRef = useRef(false)
-  const answersRef = useRef<Record<string, number>>({})
+  const answersRef = useRef(answers)
   const startedAtMonotonic = useRef<number | null>(null)
   const deadlineMonotonic = useRef<number | null>(null)
   const mountedRef = useRef(true)

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Play, Search, Trash2 } from 'lucide-react'
+import { Search, Trash2 } from 'lucide-react'
 import { loadBookmarks, removeBookmark, updateBookmarkMetadata } from '../lib/bookmarks'
 import { supabase } from '../lib/supabase'
 import type { BookmarkedQuestion, MasteryStatus } from '../types'
@@ -9,17 +9,13 @@ interface Props {
   onPractice: (bookmarks: BookmarkedQuestion[], timerSeconds: number) => void
 }
 
-export function BookmarksPage({ userId, onPractice }: Props) {
+export function BookmarksPage({ userId }: Props) {
   const [bookmarks, setBookmarks] = useState<BookmarkedQuestion[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [subjectFilter, setSubjectFilter] = useState('')
   const [themeFilter, setThemeFilter] = useState('')
   const [search, setSearch] = useState('')
-  const [shuffle, setShuffle] = useState(false)
-  const [limit, setLimit] = useState('all')
-  const [timer, setTimer] = useState('600')
-  const [practicePreset, setPracticePreset] = useState('all')
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
 
   useEffect(() => {
@@ -58,26 +54,6 @@ export function BookmarksPage({ userId, onPractice }: Props) {
       ].some((value) => value.toLocaleLowerCase().includes(term))
     })
   }, [bookmarks, search, subjectFilter, themeFilter])
-  const practiceSelection = useMemo(() => {
-    let selected = [...filtered]
-    if (practicePreset === 'unmastered') {
-      selected = selected.filter((bookmark) => bookmark.mastery_status !== 'mastered')
-    } else if (practicePreset === 'incorrect') {
-      selected.sort((left, right) => {
-        const rank = (value: boolean | null) => value === null ? 0 : value ? 2 : 1
-        return rank(left.last_answered_correctly) - rank(right.last_answered_correctly)
-          || right.incorrect_count - left.incorrect_count
-      })
-    } else if (practicePreset === 'least-recent') {
-      selected.sort((left, right) => {
-        if (!left.last_practiced_at) return right.last_practiced_at ? -1 : 0
-        if (!right.last_practiced_at) return 1
-        return new Date(left.last_practiced_at).getTime() - new Date(right.last_practiced_at).getTime()
-      })
-    }
-    return limit === 'all' ? selected : selected.slice(0, Number(limit))
-  }, [filtered, limit, practicePreset])
-
   async function remove(bookmark: BookmarkedQuestion) {
     setError('')
     try {
@@ -110,18 +86,6 @@ export function BookmarksPage({ userId, onPractice }: Props) {
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Mastery status could not be updated.')
     }
-  }
-
-  function startPractice() {
-    let selected = [...practiceSelection]
-    if (shuffle) {
-      selected = [...selected]
-      for (let index = selected.length - 1; index > 0; index -= 1) {
-        const other = Math.floor(Math.random() * (index + 1))
-        ;[selected[index], selected[other]] = [selected[other], selected[index]]
-      }
-    }
-    if (selected.length) onPractice(selected, Number(timer))
   }
 
   return (
@@ -161,32 +125,6 @@ export function BookmarksPage({ userId, onPractice }: Props) {
               {themes.map((theme) => <option key={theme} value={theme}>{theme}</option>)}
             </select>
           </label>
-        </div>
-        <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
-          <label className="flex items-center gap-2 text-sm text-zinc-300">
-            <input type="checkbox" checked={shuffle} onChange={(event) => setShuffle(event.target.checked)} />
-            Shuffle questions
-          </label>
-          <label className="text-sm text-zinc-300">Question limit
-            <select value={limit} onChange={(event) => setLimit(event.target.value)} className="ml-2 rounded-lg border border-line bg-surface px-2 py-2 text-zinc-100">
-              <option value="all">All filtered</option><option value="10">10</option><option value="25">25</option>
-            </select>
-          </label>
-          <label className="text-sm text-zinc-300">Practice preset
-            <select value={practicePreset} onChange={(event) => setPracticePreset(event.target.value)} className="ml-2 rounded-lg border border-line bg-surface px-2 py-2 text-zinc-100">
-              <option value="all">All</option><option value="incorrect">Previously incorrect first</option>
-              <option value="unmastered">Unmastered only</option><option value="least-recent">Least recently practiced</option>
-            </select>
-          </label>
-          <label className="text-sm text-zinc-300">Timer
-            <select value={timer} onChange={(event) => setTimer(event.target.value)} className="ml-2 rounded-lg border border-line bg-surface px-2 py-2 text-zinc-100">
-              <option value="0">Untimed</option><option value="600">10 minutes</option><option value="1500">25 minutes</option>
-            </select>
-          </label>
-          <button type="button" onClick={startPractice} disabled={!practiceSelection.length}
-            className="ml-auto flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-zinc-950 disabled:opacity-40">
-            <Play size={16} /> Practice filtered ({practiceSelection.length})
-          </button>
         </div>
       </section>
 

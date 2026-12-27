@@ -14,7 +14,7 @@ type Screen =
   | { name: 'setup' }
   | { name: 'past' }
   | { name: 'bookmarks' }
-  | { name: 'runner'; quiz: QuizData; quizId: string | null; timer: number; practiceBookmarks?: BookmarkedQuestion[] }
+  | { name: 'runner'; quiz: QuizData; quizId: string | null; timer: number; initialAnswers: Record<string, number>; practiceBookmarks?: BookmarkedQuestion[] }
   | { name: 'results'; attempt: QuizAttempt; quiz: QuizData; autoSubmitted: boolean; practiceBookmarks?: BookmarkedQuestion[] }
 
 export default function App() {
@@ -63,8 +63,8 @@ export default function App() {
     await supabase?.auth.signOut()
   }
 
-  function startQuiz(quiz: QuizData, quizId: string | null, timer: number) {
-    setScreen({ name: 'runner', quiz, quizId, timer })
+  function startQuiz(quiz: QuizData, quizId: string | null, timer: number, initialAnswers: Record<string, number> = {}) {
+    setScreen({ name: 'runner', quiz, quizId, timer, initialAnswers })
   }
 
   function startBookmarkPractice(bookmarks: BookmarkedQuestion[], timer: number) {
@@ -75,6 +75,7 @@ export default function App() {
       quiz: { title, subject: subjects.length === 1 ? subjects[0] : undefined, questions: bookmarks.map((row) => row.question_data) },
       quizId: null,
       timer,
+      initialAnswers: {},
       practiceBookmarks: bookmarks,
     })
   }
@@ -86,6 +87,7 @@ export default function App() {
         quizId={screen.quizId}
         userId={sessionUser.id}
         timerLimit={screen.timer}
+        initialAnswers={screen.initialAnswers}
         practiceBookmarks={screen.practiceBookmarks}
         onFinished={(attempt, quiz, autoSubmitted) =>
           setScreen({ name: 'results', attempt, quiz, autoSubmitted, practiceBookmarks: screen.practiceBookmarks })
@@ -154,7 +156,7 @@ export default function App() {
         <PastQuizzes
           quizzes={quizzes}
           onRefresh={() => void loadQuizzes()}
-          onStartQuiz={(saved, timerSeconds) => startQuiz(saved.quiz_data, saved.id, timerSeconds)}
+          onStartQuiz={(saved, timerSeconds, initialAnswers) => startQuiz(saved.quiz_data, saved.id, timerSeconds, initialAnswers)}
           onReview={(attempt) => {
             if (attempt.quiz_data) setScreen({ name: 'results', attempt, quiz: attempt.quiz_data, autoSubmitted: attempt.auto_submitted })
           }}

@@ -8,7 +8,7 @@ interface Props {
   quizzes: SavedQuiz[]
   userId: string
   onRefresh: () => void
-  onStart: (quiz: QuizData, quizId: string | null, timer: number) => void
+  onStart: (quiz: QuizData, quizId: string | null, timer: number, initialAnswers: Record<string, number>) => void
 }
 
 export function formatSeconds(seconds: number) {
@@ -27,6 +27,7 @@ export function QuizSetup({ quizzes, userId, onRefresh, onStart }: Props) {
   const [timerMinutes, setTimerMinutes] = useState('10')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const [starting, setStarting] = useState(false)
 
   async function handleFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
@@ -97,6 +98,34 @@ export function QuizSetup({ quizzes, userId, onRefresh, onStart }: Props) {
   const timerSeconds = parsedTimerMinutes * 60
   const timerValid = timerMinutes.trim() !== '' && Number.isSafeInteger(timerSeconds) && parsedTimerMinutes >= 1
 
+  async function startSelectedQuiz() {
+    if (!selected || !timerValid || starting || saving) return
+    setError('')
+    let initialAnswers: Record<string, number> = {}
+    if (selected.id && supabase) {
+      setStarting(true)
+      try {
+        const { data, error: attemptError } = await supabase
+          .from('quiz_attempts')
+          .select('user_answers')
+          .eq('user_id', userId)
+          .eq('quiz_id', selected.id)
+          .maybeSingle()
+        if (attemptError) {
+          setError(attemptError.message)
+          return
+        }
+        initialAnswers = data?.user_answers ?? {}
+      } catch (caught) {
+        setError(caught instanceof Error ? caught.message : 'Saved answers could not be loaded.')
+        return
+      } finally {
+        setStarting(false)
+      }
+    }
+    onStart(selected.quiz, selected.id, timerSeconds, initialAnswers)
+  }
+
   return (
     <div className="mx-auto max-w-6xl px-5 py-8 lg:px-8">
       <div className="mb-8">
@@ -154,11 +183,11 @@ export function QuizSetup({ quizzes, userId, onRefresh, onStart }: Props) {
           </p>
           <button
             type="button"
-            disabled={!selected || !timerValid}
-            onClick={() => selected && onStart(selected.quiz, selected.id, timerSeconds)}
+            disabled={!selected || !timerValid || saving || starting}
+            onClick={() => void startSelectedQuiz()}
             className="mt-8 w-full rounded-xl bg-brand px-5 py-3 font-bold text-zinc-950 transition hover:bg-[#F0B64C] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Start quiz
+            {starting ? 'Loading saved answers...' : 'Start quiz'}
           </button>
 
           <div className="mt-8 border-t border-line pt-6">
