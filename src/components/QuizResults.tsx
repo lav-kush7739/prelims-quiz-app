@@ -142,6 +142,10 @@ export function QuizResults({ attempt, quiz, autoSubmitted, userId, practiceBook
     attempt.total_questions > 0
       ? Math.round((attempt.score / attempt.total_questions) * 100)
       : 0
+  const attempted = result.correct + result.incorrect
+  const accuracy = attempted > 0
+    ? `${Math.round((result.correct / attempted) * 100)}%`
+    : 'N/A'
 
   async function explain(question: QuizQuestion) {
     try {
@@ -280,12 +284,13 @@ export function QuizResults({ attempt, quiz, autoSubmitted, userId, practiceBook
               <p className="mt-1 text-muted">{attempt.score} / {attempt.total_questions} correct</p>
             </div>
           </div>
-          <div className={`mt-7 grid grid-cols-2 gap-3 ${validatedQuiz ? 'md:grid-cols-4' : ''}`}>
+          <div className={`mt-7 grid grid-cols-2 gap-3 ${validatedQuiz ? 'md:grid-cols-5' : ''}`}>
             {(validatedQuiz
               ? [
                   ['Correct (saved)', attempt.score, 'text-emerald-300'],
                   ['Incorrect (review)', result.incorrect, 'text-red-300'],
                   ['Unattempted (review)', result.unattempted, 'text-amber-300'],
+                  [`Accuracy (${result.correct} / ${attempted} attempted)`, accuracy, 'text-blue-300'],
                   ['Time taken', formatDuration(attempt.time_taken_seconds), 'text-indigo-300'],
                 ]
               : [
