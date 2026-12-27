@@ -155,10 +155,10 @@ export function QuizSetup({ quizzes, userId, onRefresh, onStart }: Props) {
             {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
             {selected && (
               <div className="mt-5 flex items-center gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3">
-                <BookOpen size={20} className="text-emerald-600" />
+                <BookOpen size={20} className="text-emerald-300" />
                 <div>
-                  <p className="font-bold text-emerald-900">{selected.quiz.title}</p>
-                  <p className="text-sm text-emerald-700">{selected.quiz.questions.length} questions selected</p>
+                  <p className="font-bold text-emerald-200">{selected.quiz.title}</p>
+                  <p className="text-sm text-emerald-300">{selected.quiz.questions.length} questions selected</p>
                 </div>
               </div>
             )}
