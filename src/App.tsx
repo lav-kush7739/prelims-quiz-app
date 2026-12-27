@@ -154,7 +154,7 @@ export default function App() {
         <PastQuizzes
           quizzes={quizzes}
           onRefresh={() => void loadQuizzes()}
-          onStartQuiz={(saved) => startQuiz(saved.quiz_data, saved.id, 600)}
+          onStartQuiz={(saved, timerSeconds) => startQuiz(saved.quiz_data, saved.id, timerSeconds)}
           onReview={(attempt) => {
             if (attempt.quiz_data) setScreen({ name: 'results', attempt, quiz: attempt.quiz_data, autoSubmitted: attempt.auto_submitted })
           }}

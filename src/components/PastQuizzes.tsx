@@ -7,7 +7,7 @@ import type { QuizAttempt, SavedQuiz } from '../types'
 interface Props {
   quizzes: SavedQuiz[]
   onRefresh: () => void
-  onStartQuiz: (quiz: SavedQuiz) => void
+  onStartQuiz: (quiz: SavedQuiz, timerSeconds: number) => void
   onReview: (attempt: QuizAttempt) => void
 }
 
@@ -16,8 +16,14 @@ export function PastQuizzes({ quizzes, onRefresh, onStartQuiz, onReview }: Props
   const [loading, setLoading] = useState(Boolean(supabase))
   const [quizToDelete, setQuizToDelete] = useState<SavedQuiz | null>(null)
   const [quizToRetake, setQuizToRetake] = useState<SavedQuiz | null>(null)
+  const [retakeTimerMinutes, setRetakeTimerMinutes] = useState('10')
   const [deleteError, setDeleteError] = useState('')
   const [attemptLoadError, setAttemptLoadError] = useState('')
+  const parsedRetakeTimerMinutes = Number(retakeTimerMinutes)
+  const retakeTimerSeconds = parsedRetakeTimerMinutes * 60
+  const retakeTimerValid = retakeTimerMinutes.trim() !== ''
+    && Number.isSafeInteger(parsedRetakeTimerMinutes)
+    && parsedRetakeTimerMinutes >= 1
 
   const loadAttempts = useCallback(async () => {
     if (!supabase) return
@@ -136,7 +142,14 @@ export function PastQuizzes({ quizzes, onRefresh, onStartQuiz, onReview }: Props
                     )}
                     <button
                       type="button"
-                      onClick={() => attempt ? setQuizToRetake(quiz) : onStartQuiz(quiz)}
+                      onClick={() => {
+                        if (attempt) {
+                          setRetakeTimerMinutes(String(attempt.timer_limit_seconds / 60))
+                          setQuizToRetake(quiz)
+                        } else {
+                          onStartQuiz(quiz, 600)
+                        }
+                      }}
                       disabled={loading || Boolean(attemptLoadError)}
                       className="flex items-center gap-2 rounded-lg bg-brand px-3 py-2 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:opacity-40"
                     >
@@ -159,12 +172,28 @@ export function PastQuizzes({ quizzes, onRefresh, onStartQuiz, onReview }: Props
         message={`Submitting will overwrite your previous saved attempt for "${quizToRetake?.title ?? ''}".`}
         cancelLabel="Cancel"
         confirmLabel="Retake quiz"
+        confirmDisabled={!retakeTimerValid}
         onCancel={() => setQuizToRetake(null)}
         onConfirm={() => {
-          if (quizToRetake) onStartQuiz(quizToRetake)
+          if (quizToRetake) onStartQuiz(quizToRetake, retakeTimerSeconds)
           setQuizToRetake(null)
         }}
-      />
+      >
+        <label className="mt-5 block text-sm font-bold text-zinc-300">
+          Quiz timer (in minutes)
+          <input
+            type="number"
+            min={1}
+            step={1}
+            value={retakeTimerMinutes}
+            onChange={(event) => setRetakeTimerMinutes(event.target.value)}
+            className="mt-2 w-full rounded-xl border border-interactive bg-[#171A2C] px-4 py-3 text-zinc-100 [color-scheme:dark] outline-none focus:border-brand focus:ring-4 focus:ring-brand/10"
+          />
+        </label>
+        <p className={`mt-2 text-sm ${retakeTimerValid ? 'text-muted' : 'text-red-400'}`}>
+          {retakeTimerValid ? 'The previous attempt timer is prefilled; change it if needed.' : 'Enter a positive whole number of at least 1 minute.'}
+        </p>
+      </ConfirmationModal>
       <ConfirmationModal
         open={quizToDelete !== null}
         title="Delete quiz?"

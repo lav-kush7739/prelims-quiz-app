@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 
 interface Props {
   open: boolean
@@ -6,6 +6,8 @@ interface Props {
   message: string
   confirmLabel: string
   cancelLabel?: string
+  confirmDisabled?: boolean
+  children?: ReactNode
   onConfirm: () => void
   onCancel: () => void
 }
@@ -16,6 +18,8 @@ export function ConfirmationModal({
   message,
   confirmLabel,
   cancelLabel = 'No',
+  confirmDisabled = false,
+  children,
   onConfirm,
   onCancel,
 }: Props) {
@@ -48,6 +52,7 @@ export function ConfirmationModal({
       >
         <h2 id="confirmation-modal-title" className="text-xl font-bold text-zinc-100">{title}</h2>
         <p className="mt-2 leading-6 text-muted">{message}</p>
+        {children}
         <div className="mt-6 flex justify-end gap-3">
           <button
             type="button"
@@ -59,7 +64,8 @@ export function ConfirmationModal({
           <button
             type="button"
             onClick={onConfirm}
-            className="rounded-xl bg-brand px-4 py-2.5 font-bold text-zinc-950 hover:bg-[#F0B64C]"
+            disabled={confirmDisabled}
+            className="rounded-xl bg-brand px-4 py-2.5 font-bold text-zinc-950 hover:bg-[#F0B64C] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {confirmLabel}
           </button>
