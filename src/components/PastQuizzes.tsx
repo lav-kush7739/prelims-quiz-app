@@ -103,7 +103,7 @@ export function PastQuizzes({ quizzes, onRefresh, onStartQuiz, onReview }: Props
       <section>
         <h2 className="mb-4 flex items-center gap-2 text-lg font-bold"><CalendarDays size={20} className="text-brand" /> Saved quizzes</h2>
         {quizzes.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-interactive bg-ink p-8 text-center text-muted">No saved quizzes yet.</div>
+          <div className="rounded-xl border border-dashed border-interactive bg-ink p-8 text-center text-muted">Uploaded JSONs you save will appear here for quick replay.</div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
             {quizzes.map((quiz) => {
