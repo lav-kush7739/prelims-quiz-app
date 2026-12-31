@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Search, Trash2 } from 'lucide-react'
+import { ChevronDown, Search, Trash2 } from 'lucide-react'
 import { loadBookmarks, removeBookmark, updateBookmarkMetadata } from '../lib/bookmarks'
 import { supabase } from '../lib/supabase'
 import type { BookmarkedQuestion, MasteryStatus } from '../types'
@@ -109,21 +109,23 @@ export function BookmarksPage({ userId }: Props) {
             <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search questions, explanations, or quizzes"
               className="w-full rounded-lg border border-line bg-surface py-3 pl-10 pr-3 text-sm text-zinc-100 outline-none focus:border-brand" />
           </label>
-          <label className="text-sm text-muted">
+          <label className="relative text-sm text-muted">
             <span className="sr-only">Filter by subject</span>
             <select value={subjectFilter} onChange={(event) => { setSubjectFilter(event.target.value); setThemeFilter('') }}
-              className="h-full min-h-11 rounded-lg border border-line bg-surface px-3 text-zinc-100">
+              className="h-full min-h-11 w-full appearance-none rounded-lg border border-line bg-surface py-3 pl-3 pr-10 text-zinc-100">
               <option value="">All subjects ({bookmarks.length})</option>
               {subjects.map(([subject, count]) => <option key={subject} value={subject}>{subject} ({count})</option>)}
             </select>
+            <ChevronDown size={16} aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-zinc-100" />
           </label>
-          <label className="text-sm text-muted">
+          <label className="relative text-sm text-muted">
             <span className="sr-only">Filter by theme</span>
             <select value={themeFilter} onChange={(event) => setThemeFilter(event.target.value)}
-              className="h-full min-h-11 rounded-lg border border-line bg-surface px-3 text-zinc-100">
+              className="h-full min-h-11 w-full appearance-none rounded-lg border border-line bg-surface py-3 pl-3 pr-10 text-zinc-100">
               <option value="">All themes</option>
               {themes.map((theme) => <option key={theme} value={theme}>{theme}</option>)}
             </select>
+            <ChevronDown size={16} aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-zinc-100" />
           </label>
         </div>
       </section>
