@@ -428,7 +428,7 @@ export function QuizRunner({ quiz, quizId, userId, timerLimit, initialAnswers, p
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-6 right-6 z-40 grid h-12 w-12 place-items-center rounded-full border border-brand bg-ink text-brand shadow-card transition hover:bg-brand hover:text-zinc-950"
+          className="fixed bottom-6 right-60 z-40 grid h-12 w-12 place-items-center rounded-full border border-brand bg-ink text-brand shadow-card transition hover:bg-brand hover:text-zinc-950"
           aria-label="Scroll to top"
         >
           <ArrowUp size={20} />

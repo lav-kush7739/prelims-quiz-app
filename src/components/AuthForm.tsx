@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { BrainCircuit, Eye, EyeOff, LoaderCircle } from 'lucide-react'
+import { Eye, EyeOff, LoaderCircle } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 export function AuthForm() {
@@ -38,9 +38,7 @@ export function AuthForm() {
     <main className="grid min-h-screen bg-canvas lg:grid-cols-[1fr_1fr]">
       <section className="hidden border-r border-line bg-ink px-16 py-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="flex items-center gap-3 text-xl font-semibold">
-          <span className="grid h-10 w-10 place-items-center rounded-xl border border-brand/40 bg-brand/10 text-brand">
-            <BrainCircuit size={22} />
-          </span>
+          <img src="/braincircuit-logo.svg" alt="" className="h-10 w-10 rounded-xl" />
           Prelims <span className="text-brand">Quiz</span>
         </div>
         <div className="max-w-lg">

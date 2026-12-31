@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Bookmark, BrainCircuit, LogOut, Plus, History } from 'lucide-react'
+import { Bookmark, LogOut, Plus, History } from 'lucide-react'
 import { AuthForm } from './components/AuthForm'
 import { BookmarksPage } from './components/BookmarksPage'
 import { QuizSetup } from './components/QuizSetup'
@@ -116,7 +116,7 @@ export default function App() {
       <nav className="sticky top-0 z-30 border-b border-line bg-ink/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 lg:px-8">
           <button type="button" onClick={() => setScreen({ name: 'setup' })} className="flex items-center gap-2 font-bold text-zinc-100">
-            <span className="grid h-9 w-9 place-items-center rounded-xl border border-brand/40 bg-brand/10 text-brand"><BrainCircuit size={19} /></span>
+            <img src="/braincircuit-logo.svg" alt="Prelims Quiz" className="h-9 w-9 rounded-xl" />
             <span className="hidden sm:inline">Prelims<span className="text-brand">Quiz</span></span>
           </button>
           <div className="flex items-center gap-1 sm:gap-2">
